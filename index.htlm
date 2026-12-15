@@ -1,0 +1,3112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biotécnicas Argentina S.A. — Simulador Nutricional y Económico Integral</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ba-azul: #005AA7;
+      --ba-azul-oscuro: #003E75;
+      --ba-celeste: #91B6D8;
+      --ba-dorado: #C0A16B;
+      --ba-bg: #F4F7FA;
+      --ba-card: #FFFFFF;
+    }
+    * {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background-color: var(--ba-bg);
+      color: #1e293b;
+    }
+    .option-card {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:hover {
+      transform: translateY(-1px);
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-container {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+      .print-grid {
+        display: block !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 12px !important;
+        break-inside: avoid;
+      }
+      header {
+        background: linear-gradient(135deg, #005AA7 0%, #003E75 100%) !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .kpi-highlight {
+        background-color: #eef5fc !important;
+        border-color: #91B6D8 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .bar-fill {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-4 px-3 sm:py-6 sm:px-6">
+
+  <!-- Contenedor Principal -->
+  <div class="max-w-7xl mx-auto print-container">
+
+    <!-- ENCABEZADO CORPORATIVO BIOTÉCNICAS ARGENTINA S.A. -->
+    <header class="bg-gradient-to-r from-[#005EA8] via-[#00488A] to-[#002D5A] text-white rounded-2xl p-5 sm:p-6 shadow-lg border-b-4 border-[#C0A16B] flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+      <div class="flex items-center gap-4">
+        <div id="brandLogoWrapper" class="h-16 sm:h-20 min-w-[175px] max-w-[260px] rounded-xl bg-white border border-[#91B6D8]/70 flex items-center justify-center overflow-hidden shrink-0 shadow-md px-3 py-1.5">
+          <img id="brandLogoImg" src="" alt="Biotécnicas Argentina — Nutrición y Salud Animal" class="hidden w-full h-full object-contain" onerror="manejarErrorLogo()" />
+          <!-- Logotipo Vectorial Oficial Fiel de Biotécnicas Argentina S.A. -->
+          <svg id="brandLogoSvg" viewBox="0 0 360 112" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biotécnicas Argentina — Nutrición y Salud Animal">
+            <!-- Arco Swoosh Superior Derecho (#005EA8) -->
+            <path d="M188 23 C248 10 336 9 348 22 C355 30 334 42 315 47 C321 37 315 28 286 24 C252 20 212 22 188 23 Z" fill="#005EA8" />
+            <!-- Arco Swoosh Inferior Izquierdo (#005EA8) -->
+            <path d="M43 58 C21 65 8 74 13 82 C22 95 108 92 167 77 C134 81 79 82 54 75 C38 70 37 64 43 58 Z" fill="#005EA8" />
+            <!-- Wordmark Principal 'Biotécnicas' en Negro Serif Cursiva -->
+            <text x="180" y="66" text-anchor="middle" fill="#0B0F19" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="45" letter-spacing="-0.6">Biotécnicas</text>
+            <!-- 'Argentina' en Azul Corporativo Cursiva debajo a la derecha -->
+            <text x="299" y="86" text-anchor="end" fill="#005EA8" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="21">Argentina</text>
+            <!-- Subtítulo 'Nutrición y Salud Animal' en Negro Sans-Serif -->
+            <text x="214" y="104" text-anchor="middle" fill="#111827" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="0.2">Nutrición y Salud Animal</text>
+          </svg>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-block bg-[#C0A16B]/25 border border-[#C0A16B]/70 text-[#F7EAD2] text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full">
+              Nutrición y Salud Animal
+            </span>
+            <span id="badgeDolarHeader" class="inline-block bg-white/15 border border-[#91B6D8]/40 text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-full">
+              U$S Oficial: $1.655,00
+            </span>
+          </div>
+          <h1 id="displayCompanyName" class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight mt-1">
+            Biotécnicas Argentina S.A.
+          </h1>
+          <p id="displayCompanySub" class="text-[#91B6D8] font-medium text-xs sm:text-sm mt-0.5">
+            Simulador Nutricional y Económico — Feedlot, Ponedoras y Tambo
+          </p>
+          <p id="printMetaInfo" class="hidden print-only text-xs text-[#F7EAD2] mt-1 font-medium"></p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 self-end lg:self-center no-print">
+        <button type="button" onclick="imprimirPresupuesto()" class="bg-white/15 hover:bg-white/25 active:bg-white/30 text-white border border-[#91B6D8]/40 px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+          <span>📄</span>
+          <span>Exportar Presupuesto PDF</span>
+        </button>
+        <button type="button" onclick="enviarWhatsApp()" class="bg-[#C0A16B] hover:bg-[#b09058] active:bg-[#9f8049] text-[#002549] px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer shadow-sm">
+          <span>📲</span>
+          <span>WhatsApp</span>
+        </button>
+        <button type="button" onclick="abrirModalLogin()" class="bg-[#00264a]/85 hover:bg-[#001a33] text-white border border-[#91B6D8]/40 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer shadow-sm">
+          <span>⚙️</span>
+          <span id="btnAdminLabel">Precios y Parámetros</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ENCABEZADO EXCLUSIVO DE IMPRESIÓN / PDF -->
+    <div id="printHeaderBanner" class="hidden print-only mt-3 mb-3 p-3.5 rounded-xl bg-[#F4F7FA] border border-[#91B6D8]">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div id="printLogoSlot" class="h-12 min-w-[115px] max-w-[180px] rounded-lg bg-white border border-[#91B6D8] flex items-center justify-center px-2 py-1 shrink-0"></div>
+          <div>
+            <div id="printBrandTitle" class="text-sm font-extrabold text-[#005AA7]">Biotécnicas Argentina S.A.</div>
+            <div class="text-[11px] text-slate-600">Nutrición y Salud Animal · Evaluación Nutricional y Económica</div>
+          </div>
+        </div>
+        <div class="text-right text-[11px] text-slate-600">
+          <div class="font-bold text-[#003E75]">PRESUPUESTO DE SIMULACIÓN</div>
+          <div id="printDateRight"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 no-print">
+      <div id="toastContent" class="bg-[#003E75] text-white px-4 py-3 rounded-xl shadow-xl border border-[#C0A16B]/70 text-sm font-medium flex items-center gap-2.5">
+        <span id="toastIcon">✅</span>
+        <span id="toastMsg">Configuración guardada</span>
+      </div>
+    </div>
+
+    <!-- SELECTOR DE UNIDAD PRODUCTIVA -->
+    <nav class="mt-4 bg-white rounded-2xl p-2 shadow-sm border border-[#91B6D8]/60 grid grid-cols-1 sm:grid-cols-3 gap-2 no-print" aria-label="Unidad Productiva">
+      <button type="button" id="tabBtnFeedlot" onclick="seleccionarUnidad('feedlot')"
+        class="py-3 px-4 rounded-xl text-left flex items-center gap-3 border-2 border-[#005AA7] bg-[#F4F7FA] transition cursor-pointer">
+        <span class="text-2xl">🐂</span>
+        <div>
+          <div class="text-sm font-extrabold text-[#005AA7]">Rodeo de Vacas / Feedlot</div>
+          <div class="text-[11px] text-slate-600">Destete, Recría (Silaje o Concentrado) y Terminación</div>
+        </div>
+      </button>
+
+      <button type="button" id="tabBtnPonedoras" onclick="seleccionarUnidad('ponedoras')"
+        class="py-3 px-4 rounded-xl text-left flex items-center gap-3 border-2 border-slate-200 bg-white hover:bg-[#F4F7FA]/60 transition cursor-pointer">
+        <span class="text-2xl">🐔</span>
+        <div>
+          <div class="text-sm font-extrabold text-slate-800">Gallinas Ponedoras</div>
+          <div class="text-[11px] text-slate-500">Todas las dietas por etapa, postura y ganancia del productor</div>
+        </div>
+      </button>
+
+      <button type="button" id="tabBtnTambo" onclick="seleccionarUnidad('tambo')"
+        class="py-3 px-4 rounded-xl text-left flex items-center gap-3 border-2 border-slate-200 bg-white hover:bg-[#F4F7FA]/60 transition cursor-pointer">
+        <span class="text-2xl">🥛</span>
+        <div>
+          <div class="text-sm font-extrabold text-slate-800">Tambo: Tradicional vs. Autoconsumo</div>
+          <div class="text-[11px] text-slate-500">Comparativa MS, litros libres y margen del rodeo</div>
+        </div>
+      </button>
+    </nav>
+
+    <!-- PANEL INTERNO DE ADMINISTRACIÓN (PROTEGIDO POR CONTRASEÑA) -->
+    <section id="adminPanel" class="hidden mt-5 bg-[#FAF8F3] border-2 border-dashed border-[#C0A16B] rounded-2xl p-5 sm:p-6 shadow-md no-print">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#C0A16B]/40 pb-4 mb-5">
+        <div>
+          <span class="inline-block bg-[#C0A16B]/25 text-[#003E75] border border-[#C0A16B] text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wide mb-1">Modo Administrador Activo</span>
+          <h2 class="text-lg font-bold text-[#003E75]">Configuración de Empresa, Dólar Oficial, Materias Primas, Hacienda y Seguridad</h2>
+          <p class="text-xs text-slate-600">Los valores se guardan en este navegador y permanecen ocultos para el productor.</p>
+        </div>
+        <button type="button" onclick="cerrarSesionAdmin()" class="bg-[#003E75] hover:bg-[#00294f] text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer self-start sm:self-center">
+          🔒 Bloquear y Ocultar Panel
+        </button>
+      </div>
+
+      <!-- 1. Identidad y Contacto -->
+      <div class="mb-5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#005AA7] mb-3">1. Identidad de Marca y Contacto WhatsApp</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nombre de la Empresa</label>
+            <input type="text" id="cfg_empresa" class="w-full px-3 py-2 bg-white border border-[#91B6D8] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#005AA7]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Subtítulo / Sucursal</label>
+            <input type="text" id="cfg_subtitulo" class="w-full px-3 py-2 bg-white border border-[#91B6D8] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#005AA7]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp Ventas (con cód. país)</label>
+            <input type="text" id="cfg_whatsapp" class="w-full px-3 py-2 bg-white border border-[#91B6D8] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#005AA7]" placeholder="Ej: 5491122334455" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Logo (Oficial Biotécnicas, URL o archivo)</label>
+            <div class="flex gap-1.5">
+              <input type="text" id="cfg_logo_url" class="w-full px-2.5 py-2 bg-white border border-[#91B6D8] rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#005AA7]" placeholder="Vacío = Logo Oficial SVG" />
+              <label class="bg-[#005EA8] hover:bg-[#00488A] text-white px-2.5 py-2 rounded-xl text-xs font-semibold cursor-pointer flex items-center shrink-0" title="Subir archivo de imagen">
+                📁
+                <input type="file" id="cfg_logo_file" accept="image/*" class="hidden" onchange="procesarLogoArchivo(event)" />
+              </label>
+              <button type="button" onclick="restaurarLogoBiotecnicas()" class="bg-white hover:bg-slate-100 text-[#005EA8] border border-[#91B6D8] px-2.5 py-2 rounded-xl text-xs font-bold cursor-pointer shrink-0" title="Restaurar logotipo oficial de Biotécnicas Argentina S.A.">
+                SVG
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Dólar Oficial y Precios Base de Insumos Feedlot y Tambo -->
+      <div class="mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#005AA7]">2. Dólar Oficial del Día e Insumos Feedlot / Tambo</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="actualizarDolarOficial(true)"
+              class="px-3 py-1 rounded-lg bg-[#005AA7] hover:bg-[#003E75] text-white text-xs font-semibold transition cursor-pointer">
+              🔄 Refrescar Dólar Oficial
+            </button>
+            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer bg-white px-2.5 py-1 rounded-lg border border-[#91B6D8]">
+              <input type="checkbox" id="cfg_auto_dolar" onchange="toggleAutoMercados()" class="rounded text-[#005AA7] focus:ring-[#005AA7]" />
+              <span>Auto al iniciar</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="estadoDolarOficial" class="mb-3 px-3 py-2 rounded-xl bg-white border border-[#91B6D8]/70 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2">
+          <span id="dolarStatusTexto">Cotización oficial pendiente de consulta...</span>
+          <span id="dolarStatusFecha" class="text-[11px] font-medium text-slate-500"></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-3">
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-xs font-bold text-[#005AA7] mb-1">Dólar Oficial (ARS/U$S)</label>
+            <input type="number" id="cfg_tc" step="0.5" class="w-full px-3 py-2 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#005AA7]" oninput="marcarDolarManual(); recalcularTodo();" />
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Conc. 40% Granel (U$S/kg)</label>
+            <input type="number" id="cfg_c40_g" step="0.005" class="w-full px-3 py-2 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-sm font-semibold" oninput="recalcularTodo()" />
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Conc. 40% Bolsa (U$S/kg)</label>
+            <input type="number" id="cfg_c40_b" step="0.005" class="w-full px-3 py-2 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-sm font-semibold" oninput="recalcularTodo()" />
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Conc. 15% Granel (U$S/kg)</label>
+            <input type="number" id="cfg_c15_g" step="0.005" class="w-full px-3 py-2 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-sm font-semibold" oninput="recalcularTodo()" />
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Conc. 15% Bolsa (U$S/kg)</label>
+            <input type="number" id="cfg_c15_b" step="0.005" class="w-full px-3 py-2 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-sm font-semibold" oninput="recalcularTodo()" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-xs font-bold text-slate-800 mb-1">Silaje de Maíz ($/kg)</label>
+            <input type="number" id="cfg_silaje" step="1" class="w-full px-3 py-2 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-sm font-semibold" oninput="sincronizarMaizSilajeGlobal('silaje')" />
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-xs font-bold text-slate-800 mb-1">Maíz Base ($/kg · $270.000/tn)</label>
+            <input type="number" id="cfg_maiz" step="1" class="w-full px-3 py-2 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-sm font-semibold" oninput="sincronizarMaizSilajeGlobal('maiz')" />
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-xs font-bold text-[#005EA8] mb-1">Conc. Biotécnicas Autoconsumo Tambo ($/kg)</label>
+            <input type="number" id="cfg_conc_tambo" step="1" class="w-full px-3 py-2 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-sm font-semibold" oninput="sincronizarConcTamboGlobal()" />
+          </div>
+        </div>
+
+        <!-- Parámetros Operativos Fijos de Tambo (Editables solo por Administrador) -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-3 pt-3 border-t border-[#91B6D8]/40">
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-[11px] font-bold text-slate-800 mb-1">Valor Hora Equipo ($/h)</label>
+            <input type="number" id="cfg_tambo_hora_equipo" step="1000" min="0" class="w-full px-3 py-1.5 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-xs font-bold" oninput="calcularTambo()" />
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">% Distribución Tradicional</label>
+            <input type="number" id="cfg_tambo_trad_dist" step="0.5" min="0" class="w-full px-3 py-1.5 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-xs font-bold" oninput="calcularTambo()" />
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Hs Equipo Tradicional/día</label>
+            <input type="number" id="cfg_tambo_trad_horas" step="0.1" min="0" class="w-full px-3 py-1.5 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-xs font-bold" oninput="calcularTambo()" />
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-[11px] font-semibold text-[#005EA8] mb-1">% Distribución Autoconsumo</label>
+            <input type="number" id="cfg_tambo_auto_dist" step="0.5" min="0" class="w-full px-3 py-1.5 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-xs font-bold" oninput="calcularTambo()" />
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-[11px] font-semibold text-[#005EA8] mb-1">Hs Equipo Autoconsumo/día</label>
+            <input type="number" id="cfg_tambo_auto_horas" step="0.1" min="0" class="w-full px-3 py-1.5 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-xs font-bold" oninput="calcularTambo()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Materias Primas de Gallinas Ponedoras ($/tn) -->
+      <div class="mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#005AA7]">3. Materias Primas y Núcleos — Gallinas Ponedoras (Precios en $/Tonelada)</h3>
+          <span class="text-[11px] text-slate-600">El Maíz ($/tn) se toma automáticamente de Maíz Base × 1.000</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+          <div class="bg-white p-2 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Afrechillo ($/tn)</label>
+            <input type="number" id="cfg_mp_afrechillo" step="1000" class="w-full px-2.5 py-1.5 bg-[#F4F7FA] border border-[#91B6D8] rounded-lg text-xs font-bold" oninput="recalcularTodo()" />
+          </div>
+          <div class="bg-white p-2 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Pellet Girasol ($/tn)</label>
+            <input type="number" id="cfg_mp_girasol" step="1000" class="w-full px-2.5 py-1.5 bg-[#F4F7FA] border border-[#91B6D8] rounded-lg text-xs font-bold" oninput="recalcularTodo()" />
+          </div>
+          <div class="bg-white p-2 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Expeller Soja ($/tn)</label>
+            <input type="number" id="cfg_mp_exp_soja" step="1000" class="w-full px-2.5 py-1.5 bg-[#F4F7FA] border border-[#91B6D8] rounded-lg text-xs font-bold" oninput="recalcularTodo()" />
+          </div>
+          <div class="bg-white p-2 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Soja Desactivada ($/tn)</label>
+            <input type="number" id="cfg_mp_soja_des" step="1000" class="w-full px-2.5 py-1.5 bg-[#F4F7FA] border border-[#91B6D8] rounded-lg text-xs font-bold" oninput="recalcularTodo()" />
+          </div>
+          <div class="bg-white p-2 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Harina Soja Hipro ($/tn)</label>
+            <input type="number" id="cfg_mp_harina_soja" step="1000" class="w-full px-2.5 py-1.5 bg-[#F4F7FA] border border-[#91B6D8] rounded-lg text-xs font-bold" oninput="recalcularTodo()" />
+          </div>
+
+          <div class="bg-white p-2 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Conc. Hipro Ponedoras ($/tn)</label>
+            <input type="number" id="cfg_mp_conc_pon" step="1000" class="w-full px-2.5 py-1.5 bg-[#F4F7FA] border border-[#91B6D8] rounded-lg text-xs font-bold" oninput="recalcularTodo()" />
+          </div>
+          <div class="bg-white p-2 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Conc. Hipro Parrilleros ($/tn)</label>
+            <input type="number" id="cfg_mp_conc_par" step="1000" class="w-full px-2.5 py-1.5 bg-[#F4F7FA] border border-[#91B6D8] rounded-lg text-xs font-bold" oninput="recalcularTodo()" />
+          </div>
+          <div class="bg-white p-2 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Conchilla ($/tn)</label>
+            <input type="number" id="cfg_mp_conchilla" step="1000" class="w-full px-2.5 py-1.5 bg-[#F4F7FA] border border-[#91B6D8] rounded-lg text-xs font-bold" oninput="recalcularTodo()" />
+          </div>
+          <div class="bg-white p-2 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-[11px] font-semibold text-[#005AA7] mb-1">Suplemento BA 1 40C ($/tn)</label>
+            <input type="number" id="cfg_mp_sup_ba1" step="1000" class="w-full px-2.5 py-1.5 bg-[#F4F7FA] border border-[#91B6D8] rounded-lg text-xs font-bold" oninput="recalcularTodo()" />
+          </div>
+          <div class="bg-white p-2 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-[11px] font-semibold text-[#005AA7] mb-1">PMX NQN ($/tn)</label>
+            <input type="number" id="cfg_mp_pmx_nqn" step="1000" class="w-full px-2.5 py-1.5 bg-[#F4F7FA] border border-[#91B6D8] rounded-lg text-xs font-bold" oninput="recalcularTodo()" />
+          </div>
+
+          <div class="bg-white p-2 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-[11px] font-semibold text-[#005AA7] mb-1">Biocontrol 3 ($/tn)</label>
+            <input type="number" id="cfg_mp_biocontrol3" step="1000" class="w-full px-2.5 py-1.5 bg-[#F4F7FA] border border-[#91B6D8] rounded-lg text-xs font-bold" oninput="recalcularTodo()" />
+          </div>
+          <div class="bg-white p-2 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Balanceado Comercial ($/tn)</label>
+            <input type="number" id="cfg_mp_balanceado" step="1000" class="w-full px-2.5 py-1.5 bg-[#F4F7FA] border border-[#91B6D8] rounded-lg text-xs font-bold" oninput="recalcularTodo()" />
+          </div>
+          <div class="bg-white p-2 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-[11px] font-semibold text-[#005AA7] mb-1">Núcleo Proteico ($/tn)</label>
+            <input type="number" id="cfg_mp_nucleo_prot" step="1000" class="w-full px-2.5 py-1.5 bg-[#F4F7FA] border border-[#91B6D8] rounded-lg text-xs font-bold" oninput="recalcularTodo()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Cotizaciones de Hacienda por Categoría (deCampoaCampo) -->
+      <div class="mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#005AA7]">4. Cotizaciones de Hacienda ($/kg Vivo) — deCampoaCampo (Invernada y Cañuelas)</h3>
+          <button type="button" onclick="actualizarHaciendaDeCampoACampo(true)"
+            class="px-3 py-1 rounded-lg bg-[#005AA7] hover:bg-[#003E75] text-white text-xs font-semibold transition cursor-pointer">
+            🐄 Actualizar hacienda (deCampoaCampo)
+          </button>
+        </div>
+
+        <div id="estadoHaciendaDCAC" class="mb-3 px-3 py-2 rounded-xl bg-white border border-[#91B6D8]/70 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2">
+          <span id="haciendaStatusTexto">Referencias de invernada y Cañuelas listas.</span>
+          <span id="haciendaStatusFecha" class="text-[11px] font-medium text-slate-500"></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-3">
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Terneros -160 kg ($/kg)</label>
+            <input type="number" id="cfg_hac_terneros_m160" step="10" class="w-full px-3 py-2 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-sm font-semibold" oninput="marcarHaciendaManual(); sincronizarDesdeCategoria(false);" />
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Terneros 160-180 kg ($/kg)</label>
+            <input type="number" id="cfg_hac_terneros_160_180" step="10" class="w-full px-3 py-2 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-sm font-semibold" oninput="marcarHaciendaManual(); sincronizarDesdeCategoria(false);" />
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Terneros 180-200 kg ($/kg)</label>
+            <input type="number" id="cfg_hac_terneros_180_200" step="10" class="w-full px-3 py-2 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-sm font-semibold" oninput="marcarHaciendaManual(); sincronizarDesdeCategoria(false);" />
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Terneros 200-230 kg ($/kg)</label>
+            <input type="number" id="cfg_hac_terneros_200_230" step="10" class="w-full px-3 py-2 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-sm font-semibold" oninput="marcarHaciendaManual(); sincronizarDesdeCategoria(false);" />
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Novillitos 260-300 kg ($/kg)</label>
+            <input type="number" id="cfg_hac_novillitos_260_300" step="10" class="w-full px-3 py-2 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-sm font-semibold" oninput="marcarHaciendaManual(); sincronizarDesdeCategoria(false);" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Novillitos +300 kg ($/kg)</label>
+            <input type="number" id="cfg_hac_novillitos_p300" step="10" class="w-full px-3 py-2 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-sm font-semibold" oninput="marcarHaciendaManual(); sincronizarDesdeCategoria(false);" />
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Novillitos hasta 390 kg ($/kg)</label>
+            <input type="number" id="cfg_hac_novillitos_h390" step="10" class="w-full px-3 py-2 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-sm font-semibold" oninput="marcarHaciendaManual(); sincronizarDesdeCategoria(false);" />
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Novillitos 391/430 kg ($/kg)</label>
+            <input type="number" id="cfg_hac_novillitos_391_430" step="10" class="w-full px-3 py-2 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-sm font-semibold" oninput="marcarHaciendaManual(); sincronizarDesdeCategoria(false);" />
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Novillos 431/460 kg ($/kg)</label>
+            <input type="number" id="cfg_hac_novillos_431_460" step="10" class="w-full px-3 py-2 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-sm font-semibold" oninput="marcarHaciendaManual(); sincronizarDesdeCategoria(false);" />
+          </div>
+          <div class="bg-white p-2.5 rounded-xl border border-[#91B6D8]/60">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Vaquillonas hasta 390 kg ($/kg)</label>
+            <input type="number" id="cfg_hac_vaquillonas_h390" step="10" class="w-full px-3 py-2 bg-[#F4F7FA] border border-[#91B6D8] rounded-xl text-sm font-semibold" oninput="marcarHaciendaManual(); sincronizarDesdeCategoria(false);" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Seguridad y Acciones -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-4 pt-3 border-t border-[#C0A16B]/40">
+        <div class="w-full sm:w-64">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Cambiar Contraseña de Acceso</label>
+          <input type="text" id="cfg_password" class="w-full px-3 py-2 bg-white border border-[#91B6D8] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#005AA7]" placeholder="Nueva contraseña" />
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="restaurarDefecto()" class="px-4 py-2.5 rounded-xl border border-[#C0A16B] bg-white hover:bg-[#F4F7FA] text-[#003E75] text-xs sm:text-sm font-semibold transition cursor-pointer">
+            ↺ Restaurar Valores Originales
+          </button>
+          <button type="button" onclick="guardarConfiguracion()" class="px-5 py-2.5 rounded-xl bg-[#005AA7] hover:bg-[#003E75] text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+            💾 Guardar Configuración
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATOS OBLIGATORIOS DEL PRODUCTOR / CLIENTE (TRANSVERSAL A LAS 3 LÍNEAS) -->
+    <section class="mt-4 bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-[#91B6D8]/60 print-card">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-[#005AA7] text-white text-xs flex items-center justify-center font-bold">👤</span>
+          <h2 class="text-sm sm:text-base font-bold text-[#003E75]">Datos del Productor / Cliente (Obligatorios para PDF y WhatsApp)</h2>
+        </div>
+        <span id="estadoFichaProductor" class="text-[11px] font-semibold text-[#003E75] bg-[#C0A16B]/25 border border-[#C0A16B]/60 px-2.5 py-0.5 rounded-full">Completar campos *</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div>
+          <label for="productorNombre" class="block text-xs font-semibold text-slate-700 mb-1">
+            Nombre o Razón Social <span class="text-red-600">*</span>
+          </label>
+          <input type="text" id="productorNombre" placeholder="Ej: Estancia La Esperanza S.A." oninput="recalcularTodo()"
+            class="w-full px-3 py-2 bg-[#F4F7FA] rounded-xl border border-[#91B6D8]/80 text-sm focus:outline-none focus:bg-white focus:border-[#005AA7] focus:ring-2 focus:ring-[#005AA7]/15" />
+        </div>
+        <div>
+          <label for="productorCuit" class="block text-xs font-semibold text-slate-700 mb-1">
+            CUIT <span class="text-red-600">*</span>
+          </label>
+          <input type="text" id="productorCuit" placeholder="Ej: 30-71234567-8" oninput="recalcularTodo()"
+            class="w-full px-3 py-2 bg-[#F4F7FA] rounded-xl border border-[#91B6D8]/80 text-sm focus:outline-none focus:bg-white focus:border-[#005AA7] focus:ring-2 focus:ring-[#005AA7]/15" />
+        </div>
+        <div>
+          <label for="productorTelefono" class="block text-xs font-semibold text-slate-700 mb-1">
+            Teléfono <span class="text-red-600">*</span>
+          </label>
+          <input type="tel" id="productorTelefono" placeholder="Ej: +54 9 11 5555-5555" oninput="recalcularTodo()"
+            class="w-full px-3 py-2 bg-[#F4F7FA] rounded-xl border border-[#91B6D8]/80 text-sm focus:outline-none focus:bg-white focus:border-[#005AA7] focus:ring-2 focus:ring-[#005AA7]/15" />
+        </div>
+        <div>
+          <label for="productorEmail" class="block text-xs font-semibold text-slate-700 mb-1">
+            Correo Electrónico (Email) <span class="text-red-600">*</span>
+          </label>
+          <input type="email" id="productorEmail" placeholder="Ej: administracion@campo.com.ar" oninput="recalcularTodo()"
+            class="w-full px-3 py-2 bg-[#F4F7FA] rounded-xl border border-[#91B6D8]/80 text-sm focus:outline-none focus:bg-white focus:border-[#005AA7] focus:ring-2 focus:ring-[#005AA7]/15" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- UNIDAD 1: RODEO DE VACAS / FEEDLOT                                    -->
+    <!-- ===================================================================== -->
+    <main id="secFeedlot" class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5 print-grid">
+
+      <!-- COLUMNA IZQUIERDA: FORMULARIO FEEDLOT (5 cols) -->
+      <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-[#91B6D8]/50 print-card">
+        <div class="flex items-center justify-between border-b border-[#91B6D8]/40 pb-3 mb-4">
+          <h2 class="text-base sm:text-lg font-bold text-[#005AA7] flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[#005AA7] text-white text-xs flex items-center justify-center font-bold">1</span>
+            Parámetros del Rodeo / Feedlot
+          </h2>
+          <span class="text-xs font-medium text-slate-400">Hacienda y dieta</span>
+        </div>
+
+        <div class="mb-4">
+          <label for="categoriaHacienda" class="block text-xs font-semibold text-slate-700 mb-1.5">
+            Categoría de Hacienda (Compra / Venta)
+          </label>
+          <select id="categoriaHacienda" onchange="cambiarCategoria()"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#91B6D8] bg-[#F4F7FA] text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#005AA7]">
+            <optgroup label="Invernada — Terneros y Novillitos">
+              <option value="terneros_m160">Terneros -160 kg (Invernada)</option>
+              <option value="terneros_160_180">Terneros 160-180 kg (Invernada)</option>
+              <option value="terneros_180_200">Terneros 180-200 kg (Invernada)</option>
+              <option value="terneros_200_230">Terneros 200-230 kg (Invernada)</option>
+              <option value="novillitos_260_300" selected>Novillitos 260-300 kg (Invernada → Cañuelas)</option>
+              <option value="novillitos_p300">Novillitos +300 kg (Invernada → Cañuelas)</option>
+            </optgroup>
+            <optgroup label="Mercado de Cañuelas — Faena / Terminación">
+              <option value="novillitos_h390">Novillitos hasta 390 kg (Cañuelas)</option>
+              <option value="novillitos_391_430">Novillitos 391/430 kg (Cañuelas)</option>
+              <option value="novillos_431_460">Novillos 431/460 kg (Cañuelas)</option>
+              <option value="vaquillonas_h390">Vaquillonas hasta 390 kg (Cañuelas)</option>
+            </optgroup>
+          </select>
+          <p id="categoriaInfoAyuda" class="text-[11px] text-[#005AA7] mt-1 font-medium"></p>
+        </div>
+
+        <div class="mb-4">
+          <label for="etapa" class="block text-xs font-semibold text-slate-700 mb-1.5">Etapa Nutricional / Dieta</label>
+          <select id="etapa" onchange="cambiarEtapa()"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-800 focus:outline-none focus:border-[#005AA7]">
+            <option value="destete">Destete Precoz (70 → 170 kg · Conv. 3,50 · ADPV 1,30)</option>
+            <option value="recria" selected>Recría (170 → 350 kg · Silaje o Concentrado · ADPV 1,05)</option>
+            <option value="terminacion">Terminación (340 → 540 kg · Conv. 11,00 · ADPV 1,60)</option>
+            <option value="completo">Ciclo Completo (70 → 540 kg)</option>
+          </select>
+        </div>
+
+        <div class="mb-4">
+          <label for="cabezas" class="block text-xs font-semibold text-slate-700 mb-1.5">Cantidad de Animales (Cabezas)</label>
+          <div class="relative">
+            <input type="number" id="cabezas" value="100" min="1" step="1" oninput="calcularFeedlot()"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base font-bold text-slate-900 focus:outline-none focus:border-[#005AA7]" />
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">cabezas</span>
+          </div>
+        </div>
+
+        <div id="bloqueDietaRecria" class="mb-4">
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tipo de Dieta (Recría y Ciclo Completo)</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="optSilaje" onclick="setDietaFeedlot('silaje')"
+              class="option-card text-left p-3 rounded-xl border-2 border-[#005AA7] bg-[#F4F7FA] cursor-pointer">
+              <div class="flex items-center justify-between mb-1">
+                <strong class="text-sm font-bold text-[#005AA7]">Con Silaje</strong>
+                <span id="checkSilaje" class="w-4 h-4 rounded-full bg-[#005AA7] text-white text-[10px] flex items-center justify-center">✓</span>
+              </div>
+              <p class="text-[11px] leading-snug text-slate-600">800 kg/t Silaje + 145 kg/t Conc. 40% + 55 kg/t Maíz (Conv. 9,00)</p>
+            </button>
+
+            <button type="button" id="optConcentrado" onclick="setDietaFeedlot('concentrado')"
+              class="option-card text-left p-3 rounded-xl border-2 border-slate-200 bg-white cursor-pointer">
+              <div class="flex items-center justify-between mb-1">
+                <strong class="text-sm font-bold text-slate-800">Solo Concentrados</strong>
+                <span id="checkConcentrado" class="hidden w-4 h-4 rounded-full bg-[#005AA7] text-white text-[10px] flex items-center justify-center">✓</span>
+              </div>
+              <p class="text-[11px] leading-snug text-slate-600">250 kg/t Conc. 40% + 750 kg/t Maíz Entero (Conv. 6,50)</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Modalidad de Compra del Concentrado</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="optGranel" onclick="setEnvaseFeedlot('granel')"
+              class="option-card p-3 rounded-xl border-2 border-[#005AA7] bg-[#F4F7FA] text-center cursor-pointer">
+              <strong class="block text-sm font-bold text-[#005AA7]">🚛 A Granel</strong>
+              <span class="text-[11px] text-slate-600">Menor costo por kg</span>
+            </button>
+
+            <button type="button" id="optBolsa" onclick="setEnvaseFeedlot('bolsa')"
+              class="option-card p-3 rounded-xl border-2 border-slate-200 bg-white text-center cursor-pointer">
+              <strong class="block text-sm font-bold text-slate-800">🛍️ En Bolsa</strong>
+              <span class="text-[11px] text-slate-600">Embolsado</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mb-3.5">
+          <div>
+            <label for="pesoIni" class="block text-xs font-semibold text-slate-700 mb-1">Peso Inicial (kg)</label>
+            <input type="number" id="pesoIni" value="280" min="1" oninput="calcularFeedlot()"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#005AA7]" />
+          </div>
+          <div>
+            <label for="pesoFin" class="block text-xs font-semibold text-slate-700 mb-1">Peso Final Venta (kg)</label>
+            <input type="number" id="pesoFin" value="390" min="1" oninput="calcularFeedlot()"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#005AA7]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="precioCompra" class="block text-xs font-semibold text-slate-700 mb-1">Precio Compra ($/kg)</label>
+            <input type="number" id="precioCompra" value="5090" step="50" min="0" oninput="calcularFeedlot()"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#005AA7]" />
+          </div>
+          <div>
+            <label for="precioVenta" class="block text-xs font-semibold text-slate-700 mb-1">Precio Venta ($/kg)</label>
+            <input type="number" id="precioVenta" value="4660" step="50" min="0" oninput="calcularFeedlot()"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#005AA7]" />
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: RESULTADOS FEEDLOT (7 cols) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-[#91B6D8]/50 flex flex-col justify-between print-card">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#91B6D8]/40 pb-3 mb-4">
+            <h2 class="text-base sm:text-lg font-bold text-[#005AA7] flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-[#005AA7] text-white text-xs flex items-center justify-center font-bold">2</span>
+              Proyección de Costos y Ganancia — Feedlot
+            </h2>
+            <span id="badgeDias" class="bg-[#C0A16B]/25 text-[#003E75] border border-[#C0A16B]/60 text-xs font-bold px-3 py-1 rounded-full">
+              105 días est. (110 kg ganados)
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-4">
+            <div class="bg-[#F4F7FA] border border-[#91B6D8] rounded-xl p-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#005AA7]">Valor de Kilos Ganados</span>
+                <span id="subKgGanadosBadge" class="text-[11px] font-semibold text-[#005AA7]">0 kg × $0/kg</span>
+              </div>
+              <div id="resValorKgGanadosCab" class="text-xl font-extrabold text-[#005AA7] mt-1">$0 <span class="text-xs font-semibold text-slate-600">/ animal</span></div>
+              <div id="resValorKgGanadosLote" class="text-xs font-bold text-slate-700 mt-1">Total lote: $0</div>
+            </div>
+
+            <div class="bg-[#FAF8F3] border border-[#C0A16B] rounded-xl p-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#003E75]">Kilos Totales a la Venta</span>
+                <span id="subKgTotalesBadge" class="text-[11px] font-semibold text-[#003E75]">0 kg × $0/kg</span>
+              </div>
+              <div id="resValorKgTotalesCab" class="text-xl font-extrabold text-slate-900 mt-1">$0 <span class="text-xs font-semibold text-slate-500">/ animal</span></div>
+              <div id="resValorKgTotalesLote" class="text-xs font-bold text-slate-700 mt-1">Total lote: $0</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
+            <div class="bg-[#F4F7FA] border border-[#91B6D8]/60 rounded-xl p-4">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Costo Alimentación / Animal</div>
+              <div id="resCostoCab" class="text-2xl font-extrabold text-slate-900 mt-1">$0</div>
+              <div id="resCostoKg" class="text-xs font-medium text-slate-600 mt-1">Costo/kg ganado: $0</div>
+            </div>
+
+            <div class="bg-[#F4F7FA] border border-[#91B6D8]/60 rounded-xl p-4">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Inversión Total Alimento</div>
+              <div id="resCostoLote" class="text-2xl font-extrabold text-slate-900 mt-1">$0</div>
+              <div id="resTonTotales" class="text-xs font-medium text-slate-600 mt-1">0,0 Toneladas totales</div>
+            </div>
+
+            <div id="cardMargenCab" class="kpi-highlight bg-[#eef5fc] border border-[#91B6D8] rounded-xl p-4">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#005AA7]">Ganancia Neta / Animal</div>
+              <div id="resMargenCab" class="text-2xl font-extrabold text-[#005AA7] mt-1">$0</div>
+              <div id="resMargenAlim" class="text-xs font-medium text-slate-600 mt-1">Margen s/ alim.: $0</div>
+            </div>
+
+            <div id="cardMargenLote" class="kpi-highlight bg-[#eef5fc] border border-[#91B6D8] rounded-xl p-4">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#005AA7]">Ganancia Total del Lote</div>
+              <div id="resMargenLote" class="text-2xl font-extrabold text-[#005AA7] mt-1">$0</div>
+              <div id="resPEq" class="text-xs font-medium text-slate-600 mt-1">P. Equilibrio Venta: $0/kg</div>
+            </div>
+          </div>
+
+          <div class="bg-[#F4F7FA] border border-[#91B6D8]/60 rounded-xl p-4 mb-5">
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#005AA7]">Composición Económica del Lote (Ingreso Total Venta)</h3>
+              <span id="resIngresoTotalBadge" class="text-xs font-bold text-[#005AA7]">Venta Total: $0</span>
+            </div>
+
+            <div class="w-full h-5 bg-slate-200 rounded-full overflow-hidden flex shadow-inner">
+              <div id="barCompra" class="bar-fill bg-[#91B6D8] h-full transition-all duration-300" style="width: 60%"></div>
+              <div id="barAlimento" class="bar-fill bg-[#C0A16B] h-full transition-all duration-300" style="width: 20%"></div>
+              <div id="barGanancia" class="bar-fill bg-[#005AA7] h-full transition-all duration-300" style="width: 20%"></div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 mt-2.5 text-xs">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#91B6D8] shrink-0"></span>
+                <span class="text-slate-600 truncate">Compra: <strong id="lblPctCompra" class="text-slate-900">0%</strong></span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#C0A16B] shrink-0"></span>
+                <span class="text-slate-600 truncate">Alimento: <strong id="lblPctAlimento" class="text-slate-900">0%</strong></span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span id="dotGanancia" class="w-2.5 h-2.5 rounded-full bg-[#005AA7] shrink-0"></span>
+                <span class="text-slate-600 truncate">Ganancia: <strong id="lblPctGanancia" class="text-[#005AA7]">0%</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-sm font-bold text-[#005AA7] mb-2">Requerimiento de Alimento e Insumos del Lote</h3>
+            <div class="overflow-x-auto border border-[#91B6D8]/60 rounded-xl">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-[#F4F7FA] border-b border-[#91B6D8]/60 text-[#003E75]">
+                    <th class="py-2.5 px-3 font-semibold">Insumo</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Precio $/kg</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Total Lote (Ton)</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Costo Total ($)</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaInsumosFeedlot" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <p id="notaTecnicaFeedlot" class="text-xs text-slate-500 mt-3 leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5 pt-4 border-t border-slate-100 no-print">
+          <button type="button" onclick="imprimirPresupuesto()"
+            class="w-full py-3 px-4 rounded-xl bg-[#005AA7] hover:bg-[#003E75] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
+            <span>📄</span>
+            <span>Generar / Imprimir PDF</span>
+          </button>
+          <button type="button" onclick="enviarWhatsApp()"
+            class="w-full py-3 px-4 rounded-xl bg-[#C0A16B] hover:bg-[#b09058] text-[#002549] text-sm font-extrabold flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
+            <span>📲</span>
+            <span>Enviar Pedido por WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- UNIDAD 2: GALLINAS PONEDORAS (37 DIETAS EXACTAS + GANANCIA PRODUCTOR) -->
+    <!-- ===================================================================== -->
+    <main id="secPonedoras" class="hidden grid-cols-1 lg:grid-cols-12 gap-5 mt-5 print-grid">
+
+      <!-- COLUMNA IZQUIERDA: FORMULARIO Y DESGLOSE DE FÓRMULA PONEDORAS (5 cols) -->
+      <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-[#91B6D8]/50 print-card">
+        <div class="flex items-center justify-between border-b border-[#91B6D8]/40 pb-3 mb-4">
+          <h2 class="text-base sm:text-lg font-bold text-[#005AA7] flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[#005AA7] text-white text-xs flex items-center justify-center font-bold">1</span>
+            Parámetros — Gallinas Ponedoras
+          </h2>
+          <span class="text-xs font-medium text-slate-400">Lote, etapa y dieta</span>
+        </div>
+
+        <div class="mb-4">
+          <label for="pon_aves" class="block text-xs font-semibold text-slate-700 mb-1.5">Cantidad de Gallinas (Aves en Galpón)</label>
+          <div class="relative">
+            <input type="number" id="pon_aves" value="2000" min="1" step="50" oninput="calcularPonedoras()"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base font-bold text-slate-900 focus:outline-none focus:border-[#005AA7]" />
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">aves</span>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="pon_etapa" class="block text-xs font-semibold text-slate-700 mb-1.5">Etapa Productiva del Ciclo</label>
+          <select id="pon_etapa" onchange="cambiarEtapaPonedoras()"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#91B6D8] bg-[#F4F7FA] text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#005AA7]">
+            <option value="inicio">Inicio (0-4 sem · 28 d · 0% postura · 20 g/día)</option>
+            <option value="crecimiento">Crecimiento (4-8 sem · 28 d · 0% postura · 42 g/día)</option>
+            <option value="recria">Recría (8-17 sem · 63 d · 0% postura · 60 g/día)</option>
+            <option value="prepostura">Prepostura (17 sem-5% · 20 d · 0% postura · 90 g/día)</option>
+            <option value="fase0" selected>Fase 0 — Pico (18-40 sem · 154 d · 95% postura · 100 g/día)</option>
+            <option value="fase1">Fase 1 — Media (40-60 sem · 140 d · 85% postura · 110 g/día)</option>
+            <option value="fase2">Fase 2 — Final (+60 sem · 60 d · 80% postura · 120 g/día)</option>
+          </select>
+        </div>
+
+        <!-- Selector Completo de TODAS las Dietas de la Etapa -->
+        <div class="mb-4">
+          <label for="pon_dieta" class="block text-xs font-semibold text-slate-700 mb-1.5">
+            Dieta / Formulación de la Etapa (<span id="pon_cant_dietas_lbl">6 opciones</span>)
+          </label>
+          <select id="pon_dieta" onchange="seleccionarDietaDesdeDropdown()"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#005AA7]"></select>
+        </div>
+
+        <!-- Ficha Nutricional y Composición Exacta (kg/tn) de la Dieta Elegida -->
+        <div class="mb-4 p-3.5 rounded-xl bg-[#F4F7FA] border border-[#91B6D8]/70">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#005AA7]">Composición y Aporte Nutricional (1.000 kg)</span>
+            <span id="pon_nutri_badge" class="text-[11px] font-bold text-[#003E75] bg-white px-2 py-0.5 rounded-md border border-[#91B6D8]/70">PB 17,6% · 2.752 kcal</span>
+          </div>
+          <div id="pon_formula_chips" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <div>
+            <label for="pon_postura" class="block text-xs font-semibold text-slate-700 mb-1">% Postura</label>
+            <input type="number" id="pon_postura" value="95" min="0" max="100" step="1" oninput="calcularPonedoras()"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#005AA7]" />
+          </div>
+          <div>
+            <label for="pon_consumo" class="block text-xs font-semibold text-slate-700 mb-1">Consumo (kg/ave/día)</label>
+            <input type="number" id="pon_consumo" value="0.100" min="0.001" step="0.005" oninput="calcularPonedoras()"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#005AA7]" />
+          </div>
+        </div>
+
+        <!-- Precio de Venta de la Docena de Huevos (Modo ARS o USD) -->
+        <div class="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#C0A16B]">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-[#003E75]">Precio Venta Docena de Huevos</span>
+            <div class="flex gap-1 bg-white p-0.5 rounded-lg border border-[#C0A16B]">
+              <button type="button" id="btnPonModoARS" onclick="setModoPrecioHuevo('ARS')" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#005AA7] text-white cursor-pointer">ARS ($)</button>
+              <button type="button" id="btnPonModoUSD" onclick="setModoPrecioHuevo('USD')" class="px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-700 cursor-pointer">USD (U$S)</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="pon_precio_doc_ars" class="block text-xs font-semibold text-slate-700 mb-1">Precio Docena ($ ARS)</label>
+              <input type="number" id="pon_precio_doc_ars" value="1700" step="50" min="0" oninput="onCambioPrecioHuevoARS()"
+                class="w-full px-3 py-2 bg-white rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:border-[#005AA7]" />
+            </div>
+            <div>
+              <label for="pon_precio_doc_usd" class="block text-xs font-semibold text-slate-700 mb-1">Precio Docena (U$S)</label>
+              <input type="number" id="pon_precio_doc_usd" value="1.03" step="0.01" min="0" oninput="onCambioPrecioHuevoUSD()"
+                class="w-full px-3 py-2 bg-white rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:border-[#005AA7]" />
+            </div>
+          </div>
+          <p id="pon_precio_info" class="text-[11px] text-slate-600 mt-1.5"></p>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: GANANCIA DEL PRODUCTOR Y TABLA COMPLETA PONEDORAS (7 cols) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-[#91B6D8]/50 flex flex-col justify-between print-card">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#91B6D8]/40 pb-3 mb-4">
+            <h2 class="text-base sm:text-lg font-bold text-[#005AA7] flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-[#005AA7] text-white text-xs flex items-center justify-center font-bold">2</span>
+              Costos y Ganancia del Productor — Ponedoras
+            </h2>
+            <span id="pon_badge_etapa" class="bg-[#C0A16B]/25 text-[#003E75] border border-[#C0A16B]/60 text-xs font-bold px-3 py-1 rounded-full">
+              154 días · Dieta $359.150/tn
+            </span>
+          </div>
+
+          <!-- Bloque 1: Producción, Ingresos y Costo Alimentario -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-3.5">
+            <div class="bg-[#F4F7FA] border border-[#91B6D8]/70 rounded-xl p-3.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#005AA7]">Ingreso Venta Huevos (30 d)</span>
+                <span id="pon_res_docenas_mes" class="text-[11px] font-bold text-[#003E75]">0 doc/mes</span>
+              </div>
+              <div id="pon_res_ingreso_mes" class="text-2xl font-extrabold text-slate-900 mt-1">$0</div>
+              <div id="pon_res_ingreso_etapa" class="text-xs font-medium text-slate-600 mt-1">Ingreso total etapa (154 d): $0 (0 doc)</div>
+            </div>
+
+            <div class="bg-[#F4F7FA] border border-[#91B6D8]/70 rounded-xl p-3.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Costo Alimentación (30 d)</span>
+                <span id="pon_res_costo_kg_lbl" class="text-[11px] font-bold text-slate-600">$0/kg</span>
+              </div>
+              <div id="pon_res_gasto_mes" class="text-2xl font-extrabold text-slate-900 mt-1">$0</div>
+              <div id="pon_res_ton_mes" class="text-xs font-medium text-slate-600 mt-1">0,00 tn/mes · Etapa: 0,00 tn ($0)</div>
+            </div>
+          </div>
+
+          <!-- Bloque 2: GANANCIA NETA DEL PRODUCTOR (Mensual, Semanal ARS/USD, Total Etapa y Ciclo Completo 493 d) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+            <div id="pon_card_gan_mes" class="kpi-highlight bg-[#eef5fc] border border-[#91B6D8] rounded-xl p-3.5">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#005AA7]">Ganancia Neta Mensual (30 d)</div>
+              <div id="pon_res_gan_mes" class="text-xl font-extrabold text-[#005AA7] mt-1">$0</div>
+              <div id="pon_res_gan_ave_mes" class="text-[11px] font-medium text-slate-600 mt-1">$0 / gallina / mes</div>
+            </div>
+
+            <div id="pon_card_gan_sem" class="kpi-highlight bg-[#FAF8F3] border border-[#C0A16B] rounded-xl p-3.5">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#003E75]">Ganancia Neta Semanal (7 d)</div>
+              <div id="pon_res_gan_sem" class="text-xl font-extrabold text-[#003E75] mt-1">$0</div>
+              <div id="pon_res_gan_sem_usd" class="text-[11px] font-bold text-[#005AA7] mt-1">U$S 0,00 / semana</div>
+            </div>
+
+            <div id="pon_card_gan_etapa" class="kpi-highlight bg-[#eef5fc] border border-[#91B6D8] rounded-xl p-3.5">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#005AA7]">Ganancia Neta de la Etapa</div>
+              <div id="pon_res_gan_etapa" class="text-xl font-extrabold text-[#005AA7] mt-1">$0</div>
+              <div id="pon_res_margen_ciclo" class="text-[11px] font-semibold text-slate-700 mt-1">Ciclo 493 d neto: $0</div>
+            </div>
+          </div>
+
+          <!-- Tabla Interactiva de TODAS las Etapas del Ciclo (con selector de dieta por etapa) -->
+          <div class="mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <h3 class="text-sm font-bold text-[#005AA7]">Planilla del Ciclo Completo (493 días · Podés elegir dieta en cada etapa)</h3>
+              <span id="pon_ciclo_resumen_badge" class="text-[11px] font-bold text-[#003E75] bg-[#F4F7FA] px-2.5 py-0.5 rounded-full border border-[#91B6D8]/70">
+                Total Ciclo: 0 tn
+              </span>
+            </div>
+            <div class="overflow-x-auto border border-[#91B6D8]/60 rounded-xl">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-[#F4F7FA] border-b border-[#91B6D8]/60 text-[#003E75]">
+                    <th class="py-2 px-2 font-semibold">Etapa</th>
+                    <th class="py-2 px-2 font-semibold">Dieta Elegida ($/tn)</th>
+                    <th class="py-2 px-2 font-semibold text-right">Cons. (tn)</th>
+                    <th class="py-2 px-2 font-semibold text-right">Gasto Etapa ($)</th>
+                    <th class="py-2 px-2 font-semibold text-right">Gan. Semanal ($)</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaEtapasPonedoras" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Desglose de Materias Primas Requeridas en la Etapa Seleccionada -->
+          <div>
+            <h3 class="text-sm font-bold text-[#005AA7] mb-1.5">Requerimiento de Insumos del Lote (Etapa Seleccionada)</h3>
+            <div class="overflow-x-auto border border-[#91B6D8]/60 rounded-xl">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-[#F4F7FA] border-b border-[#91B6D8]/60 text-[#003E75]">
+                    <th class="py-2 px-2.5 font-semibold">Materia Prima / Núcleo</th>
+                    <th class="py-2 px-2.5 font-semibold text-right">kg/tn</th>
+                    <th class="py-2 px-2.5 font-semibold text-right">Total Lote (Ton)</th>
+                    <th class="py-2 px-2.5 font-semibold text-right">Inversión Etapa ($)</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaInsumosPonedoras" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <p id="notaTecnicaPonedoras" class="text-xs text-slate-500 mt-3 leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5 pt-4 border-t border-slate-100 no-print">
+          <button type="button" onclick="imprimirPresupuesto()"
+            class="w-full py-3 px-4 rounded-xl bg-[#005AA7] hover:bg-[#003E75] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
+            <span>📄</span>
+            <span>Generar / Imprimir PDF</span>
+          </button>
+          <button type="button" onclick="enviarWhatsApp()"
+            class="w-full py-3 px-4 rounded-xl bg-[#C0A16B] hover:bg-[#b09058] text-[#002549] text-sm font-extrabold flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
+            <span>📲</span>
+            <span>Enviar Pedido por WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- RECOMENDACIÓN PERSONALIZADA EXCLUSIVA PARA EL PDF -->
+    <section id="printRecomendacionBox" class="hidden print-only mt-4 p-4 rounded-xl bg-[#eef5fc] border-2 border-[#005AA7] print-card">
+      <div class="flex items-center gap-2 border-b border-[#91B6D8] pb-2 mb-2.5">
+        <span class="text-base">💡</span>
+        <h3 id="printRecTitulo" class="text-sm font-extrabold text-[#003E75] uppercase tracking-wide">
+          Recomendación Técnica y Económica — Biotécnicas Argentina S.A.
+        </h3>
+      </div>
+      <div id="printRecContenido" class="text-xs text-slate-800 leading-relaxed space-y-2"></div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="mt-5 text-center text-xs text-slate-500">
+      <strong class="text-[#005AA7]">Biotécnicas Argentina S.A.</strong> — Nutrición y Salud Animal · Valores orientativos sujetos a condiciones de manejo, sanidad, cotizaciones de mercado y calidad de insumos.
+    </footer>
+  </div>
+
+  <!-- MODAL DE CONTRASEÑA ADMINISTRADOR -->
+  <div id="modalLogin" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-[#91B6D8]">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold text-[#005AA7] flex items-center gap-2">
+          <span>🔒</span> Acceso Administrador
+        </h3>
+        <button type="button" onclick="cerrarModalLogin()" class="text-slate-400 hover:text-slate-700 text-lg font-bold cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 mb-4">Ingresá la clave interna para editar precios base, dólar oficial, materias primas, hacienda, logo y datos de la empresa.</p>
+      <form onsubmit="verificarPassword(event)">
+        <input type="password" id="inputAdminPass" placeholder="Contraseña (por defecto: 1234)" required
+          class="w-full px-3.5 py-2.5 rounded-xl border border-[#91B6D8] text-sm mb-2 focus:outline-none focus:border-[#005AA7]" />
+        <p id="loginError" class="hidden text-xs text-red-600 font-semibold mb-3">Contraseña incorrecta. Intentá nuevamente.</p>
+        <div class="flex justify-end gap-2 mt-4">
+          <button type="button" onclick="cerrarModalLogin()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#005AA7] hover:bg-[#003E75] text-white text-xs font-bold cursor-pointer">
+            Ingresar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURACIÓN POR DEFECTO (BIOTÉCNICAS ARGENTINA S.A. + 3 PLANILLAS)
+    // =========================================================================
+    const STORAGE_KEY = 'biotecnicas_integral_config_v3';
+    const DOLAR_CACHE_KEY = 'biotecnicas_dolar_oficial_v3';
+    const HACIENDA_CACHE_KEY = 'biotecnicas_hacienda_dcac_v3';
+
+    const DEFAULT_CONFIG = {
+      empresa: 'Biotécnicas Argentina S.A.',
+      subtitulo: 'Simulador Nutricional y Económico — Feedlot, Ponedoras y Tambo',
+      whatsapp: '',
+      logoUrl: '',
+      password: '1234',
+      autoDolar: true,
+      dolarOrigen: 'Valor de referencia inicial',
+      dolarActualizadoEn: '',
+      tc: 1655,
+      maiz: 270,
+      silaje: 70,
+      concTambo: 774,
+      tamboHoraEquipo: 85000,
+      tamboTradDist: 10,
+      tamboTradHoras: 3.0,
+      tamboAutoDist: 1,
+      tamboAutoHoras: 0.2,
+      c40_g: 0.480,
+      c40_b: 0.740,
+      c15_g: 0.640,
+      c15_b: 0.740,
+      // Materias primas ponedoras ($/tn) según Tabla_Productiva_Ponedoras.xlsx
+      mp_afrechillo: 260000,
+      mp_girasol: 260000,
+      mp_exp_soja: 460000,
+      mp_soja_des: 430000,
+      mp_harina_soja: 270000,
+      mp_conc_pon: 600000,
+      mp_conc_par: 600000,
+      mp_conchilla: 250000,
+      mp_sup_ba1: 5400000,
+      mp_pmx_nqn: 1120000,
+      mp_biocontrol3: 3000000,
+      mp_balanceado: 824000,
+      mp_nucleo_prot: 1132000,
+      // Cotizaciones hacienda ($/kg vivo)
+      hacOrigen: 'deCampoaCampo (Invernada y Cañuelas)',
+      hacActualizadoEn: '',
+      hac_terneros_m160: 6430,
+      hac_terneros_160_180: 6200,
+      hac_terneros_180_200: 6010,
+      hac_terneros_200_230: 5770,
+      hac_novillitos_260_300: 5090,
+      hac_novillitos_p300: 4990,
+      hac_novillitos_h390: 4660,
+      hac_novillitos_391_430: 4490,
+      hac_novillos_431_460: 4270,
+      hac_vaquillonas_h390: 4550
+    };
+
+    let config = { ...DEFAULT_CONFIG };
+    let adminAutenticado = false;
+    let unidadActiva = 'feedlot'; // 'feedlot' | 'ponedoras' | 'tambo'
+
+    // Estado Feedlot
+    let dietaRecria = 'silaje'; // 'silaje' | 'concentrado'
+    let envase = 'granel';      // 'granel' | 'bolsa'
+    let ultimoCalcFeedlot = null;
+
+    // Estado Ponedoras
+    let ponModoPrecio = 'ARS';  // 'ARS' | 'USD'
+    let ponDietaPorEtapa = {
+      inicio: 1,       // Dieta 2 ($561.150/tn)
+      crecimiento: 2,  // Dieta 3* ($403.900/tn)
+      recria: 1,       // Dieta 2* ($298.690/tn)
+      prepostura: 1,   // Dieta 2* ($247.500/tn)
+      fase0: 2,        // Dieta 3* ($359.150/tn)
+      fase1: 2,        // Dieta 3* ($336.200/tn)
+      fase2: 1         // Dieta 2* ($337.450/tn)
+    };
+    let ultimoCalcPonedoras = null;
+
+    // Estado Tambo (Producción fija según Excel: 27 L Tradicional / 35 L Autoconsumo)
+    const TAMBO_PRODUCCION_FIJA_TRAD = 27.0;
+    const TAMBO_PRODUCCION_FIJA_AUTO = 35.0;
+    let tamboSistemaActivo = 'autoconsumo'; // 'tradicional' | 'autoconsumo'
+    let ultimoCalcTambo = null;
+
+    // =========================================================================
+    // 2. DATOS MAESTROS DE FEEDLOT, PONEDORAS (37 DIETAS) Y TAMBO
+    // =========================================================================
+    const CATEGORIAS_META = {
+      terneros_m160:        { label: 'Terneros -160 kg',        compraKey: 'hac_terneros_m160',      ventaKey: 'hac_novillitos_260_300', pesoIniDefault: 145, pesoFinDefault: 280 },
+      terneros_160_180:     { label: 'Terneros 160-180 kg',     compraKey: 'hac_terneros_160_180',   ventaKey: 'hac_novillitos_260_300', pesoIniDefault: 170, pesoFinDefault: 290 },
+      terneros_180_200:     { label: 'Terneros 180-200 kg',     compraKey: 'hac_terneros_180_200',   ventaKey: 'hac_novillitos_260_300', pesoIniDefault: 190, pesoFinDefault: 300 },
+      terneros_200_230:     { label: 'Terneros 200-230 kg',     compraKey: 'hac_terneros_200_230',   ventaKey: 'hac_novillitos_p300',    pesoIniDefault: 215, pesoFinDefault: 340 },
+      novillitos_260_300:   { label: 'Novillitos 260-300 kg',   compraKey: 'hac_novillitos_260_300', ventaKey: 'hac_novillitos_h390',    pesoIniDefault: 280, pesoFinDefault: 390 },
+      novillitos_p300:      { label: 'Novillitos +300 kg',      compraKey: 'hac_novillitos_p300',    ventaKey: 'hac_novillitos_391_430', pesoIniDefault: 320, pesoFinDefault: 420 },
+      novillitos_h390:      { label: 'Novillitos hasta 390 kg', compraKey: 'hac_novillitos_h390',    ventaKey: 'hac_novillitos_391_430', pesoIniDefault: 350, pesoFinDefault: 410 },
+      novillitos_391_430:   { label: 'Novillitos 391/430 kg',   compraKey: 'hac_novillitos_391_430', ventaKey: 'hac_novillos_431_460',   pesoIniDefault: 400, pesoFinDefault: 450 },
+      novillos_431_460:     { label: 'Novillos 431/460 kg',     compraKey: 'hac_novillos_431_460',   ventaKey: 'hac_novillos_431_460',   pesoIniDefault: 440, pesoFinDefault: 485 },
+      vaquillonas_h390:     { label: 'Vaquillonas hasta 390 kg',compraKey: 'hac_vaquillonas_h390',   ventaKey: 'hac_vaquillonas_h390',   pesoIniDefault: 310, pesoFinDefault: 385 }
+    };
+
+    const MP_LABELS = {
+      maiz: 'Maíz',
+      afrechillo: 'Afrechillo',
+      girasol: 'Pellet Girasol',
+      exp_soja: 'Expeller Soja',
+      soja_des: 'Soja Desactivada',
+      harina_soja: 'Harina Soja Hipro',
+      conc_pon: 'Conc. Hipro Ponedoras',
+      conc_par: 'Conc. Hipro Parrilleros',
+      conchilla: 'Conchilla',
+      sup_ba1: 'Suplemento BA 1 40C',
+      pmx_nqn: 'PMX NQN',
+      biocontrol3: 'Biocontrol 3',
+      balanceado: 'Balanceado Comercial',
+      nucleo_prot: 'Núcleo Proteico'
+    };
+
+    // Las 37 dietas exactas de Tabla_Productiva_Ponedoras.xlsx
+    const PONEDORAS_ETAPAS = {
+      inicio: {
+        nombre: 'Inicio (0-4 sem)',
+        dias: 28,
+        postura: 0,
+        consumo: 0.020,
+        pesoRef: 0.07,
+        dietas: [
+          {
+            id: 'd1', nombre: 'Dieta 1* (Expeller Soja + Sup. BA 1 40C)', pb: '22,7%', em: '2.920 kcal',
+            ingredientes: { maiz: 550, exp_soja: 400, sup_ba1: 55, biocontrol3: 3 }
+          },
+          {
+            id: 'd2', nombre: 'Dieta 2 (Harina Soja Hipro + Sup. BA 1 40C)', pb: '23,0%', em: '2.860 kcal',
+            ingredientes: { maiz: 590, harina_soja: 355, sup_ba1: 55, biocontrol3: 3 }
+          },
+          {
+            id: 'd3', nombre: 'Dieta 3 (Conc. Hipro Parrilleros)', pb: '22,1%', em: '2.910 kcal',
+            ingredientes: { maiz: 580, conc_par: 420, biocontrol3: 3 }
+          },
+          {
+            id: 'bal', nombre: 'Balanceado Preparado Comercial', pb: '21,5%', em: '2.900 kcal',
+            ingredientes: { balanceado: 1000 }
+          },
+          {
+            id: 'nuc', nombre: 'Maíz + Núcleo Proteico', pb: '21,0%', em: '2.890 kcal',
+            ingredientes: { maiz: 700, nucleo_prot: 300 }
+          }
+        ]
+      },
+      crecimiento: {
+        nombre: 'Crecimiento (4-8 sem)',
+        dias: 28,
+        postura: 0,
+        consumo: 0.042,
+        pesoRef: 0.40,
+        dietas: [
+          {
+            id: 'd1', nombre: 'Dieta 1 (Expeller Soja + Sup. BA 1 40C)', pb: '20,8%', em: '2.880 kcal',
+            ingredientes: { maiz: 500, afrechillo: 50, exp_soja: 350, sup_ba1: 45, biocontrol3: 3 }
+          },
+          {
+            id: 'd2', nombre: 'Dieta 2 (Harina Soja Hipro + Sup. BA 1 40C)', pb: '21,1%', em: '2.840 kcal',
+            ingredientes: { maiz: 585, afrechillo: 50, harina_soja: 320, sup_ba1: 45, biocontrol3: 3 }
+          },
+          {
+            id: 'd3', nombre: 'Dieta 3* (Conc. Hipro Ponedoras)', pb: '20,2%', em: '2.870 kcal',
+            ingredientes: { maiz: 570, afrechillo: 50, conc_pon: 380, biocontrol3: 3 }
+          },
+          {
+            id: 'bal', nombre: 'Balanceado Preparado Comercial', pb: '19,5%', em: '2.850 kcal',
+            ingredientes: { balanceado: 1000 }
+          },
+          {
+            id: 'nuc', nombre: 'Maíz + Núcleo Proteico', pb: '19,5%', em: '2.860 kcal',
+            ingredientes: { maiz: 700, nucleo_prot: 300 }
+          }
+        ]
+      },
+      recria: {
+        nombre: 'Recría (8-17 sem)',
+        dias: 63,
+        postura: 0,
+        consumo: 0.060,
+        pesoRef: 1.00,
+        dietas: [
+          {
+            id: 'd1', nombre: 'Dieta 1 (Expeller Soja + PMX NQN)', pb: '17,2%', em: '2.790 kcal',
+            ingredientes: { maiz: 500, afrechillo: 200, exp_soja: 260, pmx_nqn: 25, biocontrol3: 3 }
+          },
+          {
+            id: 'd2', nombre: 'Dieta 2* (Harina Soja Hipro + PMX NQN)', pb: '16,8%', em: '2.760 kcal',
+            ingredientes: { maiz: 557, afrechillo: 210, harina_soja: 210, pmx_nqn: 25, biocontrol3: 3 }
+          },
+          {
+            id: 'd3', nombre: 'Dieta 3 (Conc. Hipro Ponedoras)', pb: '16,5%', em: '2.780 kcal',
+            ingredientes: { maiz: 510, afrechillo: 220, conc_pon: 270, biocontrol3: 3 }
+          },
+          {
+            id: 'bal', nombre: 'Balanceado Preparado Comercial', pb: '16,0%', em: '2.750 kcal',
+            ingredientes: { balanceado: 1000 }
+          },
+          {
+            id: 'nuc', nombre: 'Maíz + Núcleo Proteico', pb: '16,5%', em: '2.800 kcal',
+            ingredientes: { maiz: 700, nucleo_prot: 300 }
+          }
+        ]
+      },
+      prepostura: {
+        nombre: 'Prepostura (17 sem-5%)',
+        dias: 20,
+        postura: 0,
+        consumo: 0.090,
+        pesoRef: 1.30,
+        dietas: [
+          {
+            id: 'd1', nombre: 'Dieta 1 (Expeller Soja + Conchilla + PMX NQN)', pb: '17,0%', em: '2.740 kcal',
+            ingredientes: { maiz: 500, afrechillo: 200, exp_soja: 260, conchilla: 40, pmx_nqn: 25, biocontrol3: 3 }
+          },
+          {
+            id: 'd2', nombre: 'Dieta 2* (Maíz + Afrechillo + Conchilla + PMX)', pb: '15,8%', em: '2.710 kcal',
+            ingredientes: { maiz: 550, afrechillo: 200, conchilla: 40, pmx_nqn: 25, biocontrol3: 3 }
+          },
+          {
+            id: 'bal', nombre: 'Balanceado Preparado Comercial', pb: '16,5%', em: '2.730 kcal',
+            ingredientes: { balanceado: 1000 }
+          },
+          {
+            id: 'nuc', nombre: 'Maíz + Núcleo Proteico', pb: '16,5%', em: '2.780 kcal',
+            ingredientes: { maiz: 700, nucleo_prot: 300 }
+          }
+        ]
+      },
+      fase0: {
+        nombre: 'Fase 0 — Pico (18-40 sem)',
+        dias: 154,
+        postura: 95,
+        consumo: 0.100,
+        pesoRef: 1.50,
+        huevoG: 65,
+        dietas: [
+          {
+            id: 'd1', nombre: 'Dieta 1 (Expeller Soja + Conchilla + PMX NQN)', pb: '18,1%', em: '2.760 kcal',
+            ingredientes: { maiz: 426, afrechillo: 150, exp_soja: 310, conchilla: 85, pmx_nqn: 25, biocontrol3: 3 }
+          },
+          {
+            id: 'd2', nombre: 'Dieta 2 (Harina Soja Hipro + Conchilla + PMX)', pb: '17,9%', em: '2.740 kcal',
+            ingredientes: { maiz: 505, afrechillo: 150, harina_soja: 260, conchilla: 85, pmx_nqn: 25, biocontrol3: 3 }
+          },
+          {
+            id: 'd3', nombre: 'Dieta 3* (Expeller + Soja Desactivada + PMX)', pb: '17,6%', em: '2.752 kcal',
+            ingredientes: { maiz: 370, afrechillo: 200, exp_soja: 165, soja_des: 170, conchilla: 85, pmx_nqn: 25, biocontrol3: 3 }
+          },
+          {
+            id: 'd4', nombre: 'Dieta 4 (Conc. Hipro Ponedoras + Conchilla)', pb: '17,8%', em: '2.765 kcal',
+            ingredientes: { maiz: 480, afrechillo: 140, conc_pon: 310, conchilla: 85, biocontrol3: 3 }
+          },
+          {
+            id: 'bal', nombre: 'Balanceado Preparado Comercial', pb: '17,5%', em: '2.750 kcal',
+            ingredientes: { balanceado: 1000 }
+          },
+          {
+            id: 'nuc', nombre: 'Maíz + Núcleo Proteico', pb: '17,2%', em: '2.770 kcal',
+            ingredientes: { maiz: 700, nucleo_prot: 300 }
+          }
+        ]
+      },
+      fase1: {
+        nombre: 'Fase 1 — Media (40-60 sem)',
+        dias: 140,
+        postura: 85,
+        consumo: 0.110,
+        pesoRef: 1.60,
+        huevoG: 68,
+        dietas: [
+          {
+            id: 'd1', nombre: 'Dieta 1 (Expeller Soja + Afrechillo + PMX)', pb: '16,9%', em: '2.710 kcal',
+            ingredientes: { maiz: 420, afrechillo: 210, exp_soja: 260, conchilla: 85, pmx_nqn: 25, biocontrol3: 3 }
+          },
+          {
+            id: 'd2', nombre: 'Dieta 2 (Harina Soja Hipro + Afrechillo + PMX)', pb: '16,7%', em: '2.700 kcal',
+            ingredientes: { maiz: 426, afrechillo: 180, harina_soja: 230, conchilla: 85, pmx_nqn: 25, biocontrol3: 3 }
+          },
+          {
+            id: 'd3', nombre: 'Dieta 3* (Girasol + Expeller + Soja Desactivada)', pb: '16,5%', em: '2.720 kcal',
+            ingredientes: { maiz: 505, girasol: 90, exp_soja: 70, soja_des: 200, conchilla: 85, pmx_nqn: 25, biocontrol3: 3 }
+          },
+          {
+            id: 'd4', nombre: 'Dieta 4 (Conc. Hipro Ponedoras + Conchilla)', pb: '16,8%', em: '2.730 kcal',
+            ingredientes: { maiz: 510, afrechillo: 130, conc_pon: 285, conchilla: 85, biocontrol3: 3 }
+          },
+          {
+            id: 'bal', nombre: 'Balanceado Preparado Comercial', pb: '16,5%', em: '2.720 kcal',
+            ingredientes: { balanceado: 1000 }
+          },
+          {
+            id: 'nuc', nombre: 'Maíz + Núcleo Proteico', pb: '16,5%', em: '2.750 kcal',
+            ingredientes: { maiz: 700, nucleo_prot: 300 }
+          }
+        ]
+      },
+      fase2: {
+        nombre: 'Fase 2 — Final (+60 sem)',
+        dias: 60,
+        postura: 80,
+        consumo: 0.120,
+        pesoRef: 1.65,
+        huevoG: 70,
+        dietas: [
+          {
+            id: 'd1', nombre: 'Dieta 1 (Expeller Soja + Afrechillo + PMX)', pb: '15,8%', em: '2.720 kcal',
+            ingredientes: { maiz: 550, afrechillo: 250, exp_soja: 210, conchilla: 40, pmx_nqn: 25, biocontrol3: 3 }
+          },
+          {
+            id: 'd2', nombre: 'Dieta 2* (Expeller Soja + Conchilla 90 + PMX)', pb: '15,6%', em: '2.680 kcal',
+            ingredientes: { maiz: 385, afrechillo: 280, exp_soja: 220, conchilla: 90, pmx_nqn: 25, biocontrol3: 3 }
+          },
+          {
+            id: 'd3', nombre: 'Dieta 3 (Girasol + Expeller + Soja Desactivada)', pb: '15,5%', em: '2.695 kcal',
+            ingredientes: { maiz: 505, girasol: 100, exp_soja: 70, soja_des: 180, conchilla: 85, pmx_nqn: 25, biocontrol3: 3 }
+          },
+          {
+            id: 'd4', nombre: 'Dieta 4 (Conc. Hipro Ponedoras + Conchilla)', pb: '15,7%', em: '2.705 kcal',
+            ingredientes: { maiz: 460, afrechillo: 200, conc_pon: 255, conchilla: 85, biocontrol3: 3 }
+          },
+          {
+            id: 'bal', nombre: 'Balanceado Preparado Comercial', pb: '15,5%', em: '2.690 kcal',
+            ingredientes: { balanceado: 1000 }
+          },
+          {
+            id: 'nuc', nombre: 'Maíz + Núcleo Proteico', pb: '15,8%', em: '2.730 kcal',
+            ingredientes: { maiz: 700, nucleo_prot: 300 }
+          }
+        ]
+      }
+    };
+
+    const TAMBO_INSUMOS_BASE = [
+      { id: 'maiz',         nombre: 'Maíz',                              precio: 270, tradMS: 5.0, autoMS: 6.0, syncKey: 'maiz' },
+      { id: 'cebada',       nombre: 'Cebada',                            precio: 256, tradMS: 0.0, autoMS: 0.0 },
+      { id: 'afrechillo',   nombre: 'Afrechillo',                        precio: 204, tradMS: 0.0, autoMS: 0.0 },
+      { id: 'exp_girasol',  nombre: 'Expeller girasol',                  precio: 373, tradMS: 2.0, autoMS: 0.0 },
+      { id: 'pellet_mani',  nombre: 'Pellet maní',                       precio: 421, tradMS: 0.0, autoMS: 0.0 },
+      { id: 'exp_soja',     nombre: 'Expeller soja / Pellet malta',      precio: 477, tradMS: 3.0, autoMS: 0.0 },
+      { id: 'heno_alfalfa', nombre: 'Heno alfalfa / Rollo pastura',      precio: 230, tradMS: 4.0, autoMS: 8.0 },
+      { id: 'heno_pastura', nombre: 'Heno pastura',                      precio: 147, tradMS: 0.0, autoMS: 0.0 },
+      { id: 'heno_paja',    nombre: 'Heno paja cereales',                precio: 94,  tradMS: 0.0, autoMS: 0.0 },
+      { id: 'pastoreo',     nombre: 'Pastoreo',                          precio: 92,  tradMS: 5.0, autoMS: 0.0 },
+      { id: 'sil_maiz',     nombre: 'Silaje de maíz',                    precio: 70,  tradMS: 8.0, autoMS: 0.0, syncKey: 'silaje' },
+      { id: 'sil_cebada',   nombre: 'Silaje de cebada',                  precio: 146, tradMS: 0.0, autoMS: 0.0 },
+      { id: 'sil_alfalfa',  nombre: 'Silaje de alfalfa',                 precio: 132, tradMS: 0.0, autoMS: 0.0 },
+      { id: 'sil_sorgo',    nombre: 'Silaje de sorgo',                   precio: 120, tradMS: 0.0, autoMS: 0.0 },
+      { id: 'conc_auto',    nombre: 'Concentrado Biotécnicas Autoconsumo', precio: 774, tradMS: 0.0, autoMS: 9.0, syncKey: 'concTambo', destacado: true }
+    ];
+
+    let tamboInsumos = TAMBO_INSUMOS_BASE.map(item => ({ ...item }));
+
+    // =========================================================================
+    // 3. NAVEGACIÓN ENTRE UNIDADES PRODUCTIVAS Y CONFIGURACIÓN
+    // =========================================================================
+    function seleccionarUnidad(unidad) {
+      unidadActiva = unidad;
+      const mapa = [
+        { key: 'feedlot',   btn: 'tabBtnFeedlot',   sec: 'secFeedlot' },
+        { key: 'ponedoras', btn: 'tabBtnPonedoras', sec: 'secPonedoras' },
+        { key: 'tambo',     btn: 'tabBtnTambo',     sec: 'secTambo' }
+      ];
+
+      mapa.forEach(item => {
+        const btnEl = document.getElementById(item.btn);
+        const secEl = document.getElementById(item.sec);
+        const activo = item.key === unidad;
+
+        if (activo) {
+          btnEl.className = 'py-3 px-4 rounded-xl text-left flex items-center gap-3 border-2 border-[#005AA7] bg-[#F4F7FA] transition cursor-pointer shadow-xs';
+          btnEl.querySelector('div > div:first-child').className = 'text-sm font-extrabold text-[#005AA7]';
+          secEl.classList.remove('hidden');
+          secEl.classList.add('grid');
+        } else {
+          btnEl.className = 'py-3 px-4 rounded-xl text-left flex items-center gap-3 border-2 border-slate-200 bg-white hover:bg-[#F4F7FA]/60 transition cursor-pointer';
+          btnEl.querySelector('div > div:first-child').className = 'text-sm font-extrabold text-slate-800';
+          secEl.classList.add('hidden');
+          secEl.classList.remove('grid');
+        }
+      });
+
+      recalcularTodo();
+    }
+
+    function cargarConfiguracion() {
+      try {
+        const guardado = localStorage.getItem(STORAGE_KEY);
+        if (guardado) {
+          config = { ...DEFAULT_CONFIG, ...JSON.parse(guardado) };
+        }
+      } catch (e) {
+        console.error('Error al leer configuración:', e);
+      }
+      volcarConfigAInputs();
+      aplicarIdentidadMarca();
+      renderEstadoDolar();
+      renderEstadoHacienda();
+    }
+
+    function volcarConfigAInputs() {
+      document.getElementById('cfg_empresa').value = config.empresa;
+      document.getElementById('cfg_subtitulo').value = config.subtitulo;
+      document.getElementById('cfg_whatsapp').value = config.whatsapp;
+      document.getElementById('cfg_logo_url').value = config.logoUrl || '';
+      document.getElementById('cfg_password').value = config.password;
+      document.getElementById('cfg_auto_dolar').checked = Boolean(config.autoDolar);
+
+      document.getElementById('cfg_tc').value = config.tc;
+      document.getElementById('cfg_maiz').value = config.maiz;
+      document.getElementById('cfg_silaje').value = config.silaje;
+      document.getElementById('cfg_conc_tambo').value = config.concTambo;
+      document.getElementById('cfg_tambo_hora_equipo').value = config.tamboHoraEquipo;
+      document.getElementById('cfg_tambo_trad_dist').value = config.tamboTradDist;
+      document.getElementById('cfg_tambo_trad_horas').value = config.tamboTradHoras;
+      document.getElementById('cfg_tambo_auto_dist').value = config.tamboAutoDist;
+      document.getElementById('cfg_tambo_auto_horas').value = config.tamboAutoHoras;
+      document.getElementById('cfg_c40_g').value = config.c40_g;
+      document.getElementById('cfg_c40_b').value = config.c40_b;
+      document.getElementById('cfg_c15_g').value = config.c15_g;
+      document.getElementById('cfg_c15_b').value = config.c15_b;
+
+      Object.keys(DEFAULT_CONFIG).forEach(k => {
+        if (k.startsWith('mp_') || k.startsWith('hac_')) {
+          const el = document.getElementById('cfg_' + k);
+          if (el) el.value = config[k];
+        }
+      });
+
+      sincronizarInsumosTamboDesdeConfig();
+    }
+
+    function sincronizarInsumosTamboDesdeConfig() {
+      tamboInsumos.forEach(item => {
+        if (item.syncKey === 'maiz') item.precio = config.maiz;
+        if (item.syncKey === 'silaje') item.precio = config.silaje;
+        if (item.syncKey === 'concTambo') item.precio = config.concTambo;
+      });
+    }
+
+    function sincronizarMaizSilajeGlobal(tipo) {
+      if (tipo === 'maiz') {
+        config.maiz = parseFloat(document.getElementById('cfg_maiz').value) || DEFAULT_CONFIG.maiz;
+      } else if (tipo === 'silaje') {
+        config.silaje = parseFloat(document.getElementById('cfg_silaje').value) || DEFAULT_CONFIG.silaje;
+      }
+      sincronizarInsumosTamboDesdeConfig();
+      recalcularTodo();
+    }
+
+    function sincronizarConcTamboGlobal() {
+      config.concTambo = parseFloat(document.getElementById('cfg_conc_tambo').value) || DEFAULT_CONFIG.concTambo;
+      sincronizarInsumosTamboDesdeConfig();
+      recalcularTodo();
+    }
+
+    function obtenerLogoActivo() {
+      const url = (config.logoUrl || '').trim();
+      return url || '';
+    }
+
+    function obtenerLogoActivo() {
+      const url = (config.logoUrl || '').trim();
+      return url || BIOTECNICAS_OFFICIAL_LOGO_DATA_URI;
+    }
+
+    function sincronizarLogoImpresion(urlLogo) {
+      const slot = document.getElementById('printLogoSlot');
+      const svgDefault = document.getElementById('brandLogoSvg');
+      if (!slot) return;
+
+      if (urlLogo) {
+        const safeUrl = urlLogo.replace(/"/g, '&quot;');
+        slot.innerHTML = `<img src="${safeUrl}" alt="Biotécnicas Argentina — Nutrición y Salud Animal" class="w-full h-full object-contain" />`;
+      } else if (svgDefault) {
+        slot.innerHTML = svgDefault.outerHTML.replace('id="brandLogoSvg"', 'id="printBrandLogoSvg"');
+      }
+    }
+
+    function aplicarIdentidadMarca() {
+      const nombre = (config.empresa || '').trim() || DEFAULT_CONFIG.empresa;
+      const sub = (config.subtitulo || '').trim() || DEFAULT_CONFIG.subtitulo;
+      document.getElementById('displayCompanyName').textContent = nombre;
+      document.getElementById('displayCompanySub').textContent = sub;
+      document.getElementById('printBrandTitle').textContent = nombre;
+      document.title = `${nombre} — Simulador Nutricional y Económico Integral`;
+
+      const imgEl = document.getElementById('brandLogoImg');
+      const svgEl = document.getElementById('brandLogoSvg');
+      const urlLogo = (config.logoUrl || '').trim();
+
+      if (urlLogo) {
+        imgEl.src = urlLogo;
+        imgEl.classList.remove('hidden');
+        svgEl.classList.add('hidden');
+      } else {
+        imgEl.removeAttribute('src');
+        imgEl.classList.add('hidden');
+        svgEl.classList.remove('hidden');
+      }
+      sincronizarLogoImpresion(urlLogo);
+    }
+
+    function restaurarLogoBiotecnicas() {
+      document.getElementById('cfg_logo_url').value = '';
+      config.logoUrl = '';
+      aplicarIdentidadMarca();
+      mostrarToast('Logotipo vectorial oficial de Biotécnicas Argentina S.A. restaurado.');
+    }
+
+    function manejarErrorLogo() {
+      document.getElementById('brandLogoImg').classList.add('hidden');
+      document.getElementById('brandLogoSvg').classList.remove('hidden');
+      sincronizarLogoImpresion('');
+      mostrarToast('No se pudo cargar la imagen externa; se restauró el logo vectorial oficial.', '⚠️');
+    }
+
+    function procesarLogoArchivo(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('cfg_logo_url').value = e.target.result;
+        config.logoUrl = e.target.result;
+        aplicarIdentidadMarca();
+        mostrarToast('Logo cargado. Guardá la configuración para conservarlo.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function guardarConfiguracion() {
+      config.empresa = document.getElementById('cfg_empresa').value.trim() || DEFAULT_CONFIG.empresa;
+      config.subtitulo = document.getElementById('cfg_subtitulo').value.trim() || DEFAULT_CONFIG.subtitulo;
+      config.whatsapp = document.getElementById('cfg_whatsapp').value.trim();
+      config.logoUrl = document.getElementById('cfg_logo_url').value.trim();
+      config.password = document.getElementById('cfg_password').value.trim() || '1234';
+      config.autoDolar = document.getElementById('cfg_auto_dolar').checked;
+
+      config.tc = parseFloat(document.getElementById('cfg_tc').value) || DEFAULT_CONFIG.tc;
+      config.maiz = parseFloat(document.getElementById('cfg_maiz').value) || DEFAULT_CONFIG.maiz;
+      config.silaje = parseFloat(document.getElementById('cfg_silaje').value) || DEFAULT_CONFIG.silaje;
+      config.concTambo = parseFloat(document.getElementById('cfg_conc_tambo').value) || DEFAULT_CONFIG.concTambo;
+      config.tamboHoraEquipo = parseFloat(document.getElementById('cfg_tambo_hora_equipo').value) ?? DEFAULT_CONFIG.tamboHoraEquipo;
+      config.tamboTradDist = parseFloat(document.getElementById('cfg_tambo_trad_dist').value) ?? DEFAULT_CONFIG.tamboTradDist;
+      config.tamboTradHoras = parseFloat(document.getElementById('cfg_tambo_trad_horas').value) ?? DEFAULT_CONFIG.tamboTradHoras;
+      config.tamboAutoDist = parseFloat(document.getElementById('cfg_tambo_auto_dist').value) ?? DEFAULT_CONFIG.tamboAutoDist;
+      config.tamboAutoHoras = parseFloat(document.getElementById('cfg_tambo_auto_horas').value) ?? DEFAULT_CONFIG.tamboAutoHoras;
+      config.c40_g = parseFloat(document.getElementById('cfg_c40_g').value) || DEFAULT_CONFIG.c40_g;
+      config.c40_b = parseFloat(document.getElementById('cfg_c40_b').value) || DEFAULT_CONFIG.c40_b;
+      config.c15_g = parseFloat(document.getElementById('cfg_c15_g').value) || DEFAULT_CONFIG.c15_g;
+      config.c15_b = parseFloat(document.getElementById('cfg_c15_b').value) || DEFAULT_CONFIG.c15_b;
+
+      Object.keys(DEFAULT_CONFIG).forEach(k => {
+        if (k.startsWith('mp_') || k.startsWith('hac_')) {
+          const el = document.getElementById('cfg_' + k);
+          if (el) config[k] = parseFloat(el.value) || DEFAULT_CONFIG[k];
+        }
+      });
+
+      sincronizarInsumosTamboDesdeConfig();
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+        aplicarIdentidadMarca();
+        renderEstadoDolar();
+        renderEstadoHacienda();
+        sincronizarDesdeCategoria(false);
+        recalcularTodo();
+        mostrarToast('Configuración y precios guardados correctamente.');
+      } catch (e) {
+        mostrarToast('No se pudo guardar en el navegador.', '⚠️');
+      }
+    }
+
+    function restaurarDefecto() {
+      config = { ...DEFAULT_CONFIG };
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(DOLAR_CACHE_KEY);
+      localStorage.removeItem(HACIENDA_CACHE_KEY);
+      tamboInsumos = TAMBO_INSUMOS_BASE.map(item => ({ ...item }));
+      ponDietaPorEtapa = { inicio: 1, crecimiento: 2, recria: 1, prepostura: 1, fase0: 2, fase1: 2, fase2: 1 };
+      volcarConfigAInputs();
+      aplicarIdentidadMarca();
+      renderEstadoDolar();
+      renderEstadoHacienda();
+      cambiarCategoria();
+      cambiarEtapaPonedoras();
+      calcularTambo();
+      if (config.autoDolar) {
+        actualizarDolarOficial(true);
+        actualizarHaciendaDeCampoACampo(true);
+      }
+      mostrarToast('Valores originales de Biotécnicas Argentina S.A. restaurados.');
+    }
+
+    function abrirModalLogin() {
+      if (adminAutenticado) {
+        document.getElementById('adminPanel').classList.toggle('hidden');
+        return;
+      }
+      document.getElementById('inputAdminPass').value = '';
+      document.getElementById('loginError').classList.add('hidden');
+      const modal = document.getElementById('modalLogin');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('inputAdminPass').focus(), 80);
+    }
+
+    function cerrarModalLogin() {
+      const modal = document.getElementById('modalLogin');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function verificarPassword(e) {
+      e.preventDefault();
+      const pass = document.getElementById('inputAdminPass').value;
+      if (pass === config.password) {
+        adminAutenticado = true;
+        cerrarModalLogin();
+        document.getElementById('adminPanel').classList.remove('hidden');
+        document.getElementById('btnAdminLabel').textContent = 'Panel Administrador';
+        mostrarToast('Acceso concedido.');
+      } else {
+        document.getElementById('loginError').classList.remove('hidden');
+      }
+    }
+
+    function cerrarSesionAdmin() {
+      adminAutenticado = false;
+      document.getElementById('adminPanel').classList.add('hidden');
+      document.getElementById('btnAdminLabel').textContent = 'Acceso Administrador';
+      mostrarToast('Panel bloqueado y oculto.', '🔒');
+    }
+
+    function mostrarToast(mensaje, icono = '✅') {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMsg').textContent = mensaje;
+      document.getElementById('toastIcon').textContent = icono;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3400);
+    }
+
+    // =========================================================================
+    // 4. FORMATEADORES Y CONSULTAS DE DÓLAR OFICIAL / HACIENDA
+    // =========================================================================
+    const fmtARS = n => {
+      const val = Number(n) || 0;
+      const signo = val < 0 ? '-' : '';
+      return signo + '$' + Math.round(Math.abs(val)).toLocaleString('es-AR');
+    };
+    const fmtUSD = n => {
+      const val = Number(n) || 0;
+      const signo = val < 0 ? '-' : '';
+      return signo + 'U$S ' + Math.abs(val).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    };
+    const fmtDec = (n, d = 2) => {
+      const val = Number(n) || 0;
+      return val.toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    };
+
+    function renderEstadoDolar() {
+      const tcActual = parseFloat(document.getElementById('cfg_tc')?.value) || config.tc;
+      const badgeHeader = document.getElementById('badgeDolarHeader');
+      if (badgeHeader) {
+        badgeHeader.textContent = `U$S Oficial: $${fmtDec(tcActual, 2)}`;
+      }
+      const txtEl = document.getElementById('dolarStatusTexto');
+      const fecEl = document.getElementById('dolarStatusFecha');
+      if (!txtEl || !fecEl) return;
+      txtEl.innerHTML = `Dólar oficial activo: <strong>$${fmtDec(tcActual, 2)} ARS</strong> (${config.dolarOrigen || 'Referencia'})`;
+      fecEl.textContent = config.dolarActualizadoEn ? `Actualizado: ${config.dolarActualizadoEn}` : 'Sin consulta online aún';
+    }
+
+    function marcarDolarManual() {
+      config.dolarOrigen = 'Ajuste manual';
+      config.dolarActualizadoEn = new Date().toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' });
+      renderEstadoDolar();
+    }
+
+    function toggleAutoMercados() {
+      config.autoDolar = document.getElementById('cfg_auto_dolar').checked;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+      } catch (e) {}
+      if (config.autoDolar) {
+        actualizarDolarOficial(false);
+        actualizarHaciendaDeCampoACampo(false);
+      }
+    }
+
+    function leerCacheDia(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        const hoyISO = new Date().toISOString().slice(0, 10);
+        if (parsed && parsed.fechaISO === hoyISO) return parsed;
+      } catch (e) {}
+      return null;
+    }
+
+    function guardarCacheDia(storageKey, payload) {
+      const hoyISO = new Date().toISOString().slice(0, 10);
+      const registro = { ...payload, fechaISO: hoyISO };
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(registro));
+      } catch (e) {}
+      return registro;
+    }
+
+    async function consultarDolarApi() {
+      const resp = await fetch('https://dolarapi.com/v1/dolares/oficial', { cache: 'no-store' });
+      if (!resp.ok) throw new Error('Error DolarApi');
+      const data = await resp.json();
+      const cotizacion = Number(data.venta || data.compra);
+      if (!cotizacion || Number.isNaN(cotizacion)) throw new Error('Cotización inválida');
+      const fechaFmt = data.fechaActualizacion
+        ? new Date(data.fechaActualizacion).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' })
+        : new Date().toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' });
+      return { venta: cotizacion, fuente: 'Dólar Oficial hoy (DolarApi)', fecha: fechaFmt };
+    }
+
+    async function consultarBluelyticsApi() {
+      const resp = await fetch('https://api.bluelytics.com.ar/v2/latest', { cache: 'no-store' });
+      if (!resp.ok) throw new Error('Error Bluelytics');
+      const data = await resp.json();
+      const cotizacion = Number(data?.oficial?.value_sell || data?.oficial?.value_avg);
+      if (!cotizacion || Number.isNaN(cotizacion)) throw new Error('Cotización inválida');
+      const fechaFmt = data?.last_update
+        ? new Date(data.last_update).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' })
+        : new Date().toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' });
+      return { venta: cotizacion, fuente: 'Dólar Oficial hoy (Bluelytics)', fecha: fechaFmt };
+    }
+
+    async function actualizarDolarOficial(forzarRed = false) {
+      const txtEl = document.getElementById('dolarStatusTexto');
+      if (!forzarRed) {
+        const cacheHoy = leerCacheDia(DOLAR_CACHE_KEY);
+        if (cacheHoy && cacheHoy.venta > 0) {
+          config.tc = cacheHoy.venta;
+          config.dolarOrigen = `${cacheHoy.fuente} · Caché del día`;
+          config.dolarActualizadoEn = cacheHoy.actualizadoEn;
+          document.getElementById('cfg_tc').value = config.tc;
+          renderEstadoDolar();
+          recalcularTodo();
+          return;
+        }
+      }
+
+      if (txtEl) txtEl.textContent = 'Consultando dólar oficial del día...';
+
+      try {
+        let resultado;
+        try {
+          resultado = await consultarDolarApi();
+        } catch (errPrimario) {
+          resultado = await consultarBluelyticsApi();
+        }
+
+        const guardado = guardarCacheDia(DOLAR_CACHE_KEY, {
+          venta: resultado.venta,
+          fuente: resultado.fuente,
+          actualizadoEn: resultado.fecha
+        });
+
+        config.tc = guardado.venta;
+        config.dolarOrigen = guardado.fuente;
+        config.dolarActualizadoEn = guardado.actualizadoEn;
+        document.getElementById('cfg_tc').value = config.tc;
+
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); } catch (e) {}
+        renderEstadoDolar();
+        recalcularTodo();
+        if (forzarRed) mostrarToast(`Dólar oficial actualizado: $${fmtDec(config.tc, 2)}`);
+      } catch (error) {
+        renderEstadoDolar();
+        if (forzarRed) mostrarToast('Sin conexión directa a APIs de dólar; se mantiene el valor vigente.', '⚠️');
+      }
+    }
+
+    function obtenerValorHaciendaInput(key) {
+      const el = document.getElementById('cfg_' + key);
+      return el ? (parseFloat(el.value) || config[key] || DEFAULT_CONFIG[key]) : (config[key] || DEFAULT_CONFIG[key]);
+    }
+
+    function renderEstadoHacienda() {
+      const txtEl = document.getElementById('haciendaStatusTexto');
+      const fecEl = document.getElementById('haciendaStatusFecha');
+      if (!txtEl || !fecEl) return;
+
+      const tM160 = obtenerValorHaciendaInput('hac_terneros_m160');
+      const n260 = obtenerValorHaciendaInput('hac_novillitos_260_300');
+      const n390 = obtenerValorHaciendaInput('hac_novillitos_h390');
+      const v390 = obtenerValorHaciendaInput('hac_vaquillonas_h390');
+
+      txtEl.innerHTML =
+        `Fuente: <strong>${config.hacOrigen}</strong> · ` +
+        `Ter. -160: <strong>${fmtARS(tM160)}</strong> · Nov. 260-300: <strong>${fmtARS(n260)}</strong> · ` +
+        `Nov. h/390: <strong>${fmtARS(n390)}</strong> · Vaq. h/390: <strong>${fmtARS(v390)}</strong>`;
+      fecEl.textContent = config.hacActualizadoEn ? `Sincronizado: ${config.hacActualizadoEn}` : 'Base de referencia cargada';
+    }
+
+    function marcarHaciendaManual() {
+      config.hacOrigen = 'Ajuste manual (Base deCampoaCampo)';
+      config.hacActualizadoEn = new Date().toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' });
+      renderEstadoHacienda();
+    }
+
+    function parsearPrecioARS(texto) {
+      if (!texto) return NaN;
+      const limpio = String(texto).replace(/\$/g, '').replace(/\./g, '').replace(',', '.').trim();
+      const match = limpio.match(/\d+(\.\d+)?/);
+      return match ? parseFloat(match[0]) : NaN;
+    }
+
+    function extraerPreciosDesdeHtmlDCAC(htmlInvernada, htmlCanuelas) {
+      const parser = new DOMParser();
+      const extraidos = {};
+
+      if (htmlInvernada) {
+        const docInv = parser.parseFromString(htmlInvernada, 'text/html');
+        docInv.querySelectorAll('table tr').forEach(tr => {
+          const celdas = Array.from(tr.querySelectorAll('td, th')).map(c => c.textContent.trim().toLowerCase());
+          const label = celdas[0] || '';
+          const val = parsearPrecioARS(celdas[1]);
+          if (!Number.isNaN(val) && val > 1000) {
+            if (label.includes('terneros -160')) extraidos.hac_terneros_m160 = val;
+            else if (label.includes('terneros 160-180')) extraidos.hac_terneros_160_180 = val;
+            else if (label.includes('terneros 180-200')) extraidos.hac_terneros_180_200 = val;
+            else if (label.includes('terneros 200-230')) extraidos.hac_terneros_200_230 = val;
+            else if (label.includes('novillitos 260-300')) extraidos.hac_novillitos_260_300 = val;
+            else if (label.includes('novillitos +300')) extraidos.hac_novillitos_p300 = val;
+          }
+        });
+      }
+
+      if (htmlCanuelas) {
+        const docCan = parser.parseFromString(htmlCanuelas, 'text/html');
+        docCan.querySelectorAll('table tr').forEach(tr => {
+          const celdas = Array.from(tr.querySelectorAll('td, th')).map(c => c.textContent.trim().toLowerCase());
+          const label = celdas[0] || '';
+          const val = parsearPrecioARS(celdas[1]);
+          if (!Number.isNaN(val) && val > 1000) {
+            if (label.includes('novillitos hasta 390')) extraidos.hac_novillitos_h390 = val;
+            else if (label.includes('novillitos 391/430')) extraidos.hac_novillitos_391_430 = val;
+            else if (label.includes('novillos 431/460')) extraidos.hac_novillos_431_460 = val;
+            else if (label.includes('vaquillonas hasta 390')) extraidos.hac_vaquillonas_h390 = val;
+          }
+        });
+      }
+
+      const requeridas = [
+        'hac_terneros_m160', 'hac_terneros_160_180', 'hac_terneros_180_200',
+        'hac_terneros_200_230', 'hac_novillitos_260_300', 'hac_novillitos_p300',
+        'hac_novillitos_h390', 'hac_novillitos_391_430', 'hac_novillos_431_460',
+        'hac_vaquillonas_h390'
+      ];
+      if (requeridas.some(k => !extraidos[k])) {
+        throw new Error('Datos incompletos en deCampoaCampo');
+      }
+      return extraidos;
+    }
+
+    async function fetchHtmlConRespaldo(urlObjetivo) {
+      const endpoints = [
+        urlObjetivo,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(urlObjetivo)}`
+      ];
+      for (const ep of endpoints) {
+        try {
+          const resp = await fetch(ep, { cache: 'no-store' });
+          if (resp.ok) {
+            const txt = await resp.text();
+            if (txt && txt.includes('<table')) return txt;
+          }
+        } catch (e) {}
+      }
+      throw new Error('Proxy no disponible');
+    }
+
+    async function actualizarHaciendaDeCampoACampo(forzarRed = false) {
+      const txtEl = document.getElementById('haciendaStatusTexto');
+      if (!forzarRed) {
+        const cacheHoy = leerCacheDia(HACIENDA_CACHE_KEY);
+        if (cacheHoy && cacheHoy.precios) {
+          aplicarPreciosHacienda(cacheHoy.precios, `${cacheHoy.fuente} · Caché del día`, cacheHoy.actualizadoEn);
+          return;
+        }
+      }
+
+      if (txtEl) txtEl.textContent = 'Consultando cotizaciones de hacienda en deCampoaCampo...';
+
+      try {
+        const [htmlInv, htmlCan] = await Promise.all([
+          fetchHtmlConRespaldo('https://www.decampoacampo.com/__dcac/outside/precios/invernada'),
+          fetchHtmlConRespaldo('https://www.decampoacampo.com/__dcac/outside/canuelas/precios')
+        ]);
+        const preciosLive = extraerPreciosDesdeHtmlDCAC(htmlInv, htmlCan);
+        const ahoraFmt = new Date().toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' });
+        const guardado = guardarCacheDia(HACIENDA_CACHE_KEY, {
+          precios: preciosLive,
+          fuente: 'deCampoaCampo online (Invernada y Cañuelas)',
+          actualizadoEn: ahoraFmt
+        });
+        aplicarPreciosHacienda(guardado.precios, guardado.fuente, guardado.actualizadoEn);
+        if (forzarRed) mostrarToast('Hacienda actualizada desde deCampoaCampo.');
+      } catch (err) {
+        const respaldoDCAC = {};
+        Object.keys(DEFAULT_CONFIG).forEach(k => {
+          if (k.startsWith('hac_')) respaldoDCAC[k] = DEFAULT_CONFIG[k];
+        });
+        const ahoraFmt = new Date().toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' });
+        guardarCacheDia(HACIENDA_CACHE_KEY, {
+          precios: respaldoDCAC,
+          fuente: 'deCampoaCampo (Invernada y Cañuelas · Respaldo)',
+          actualizadoEn: ahoraFmt
+        });
+        aplicarPreciosHacienda(respaldoDCAC, 'deCampoaCampo (Invernada y Cañuelas · Respaldo)', ahoraFmt);
+        if (forzarRed) mostrarToast('Hacienda sincronizada con cotizaciones de referencia.', '🐄');
+      }
+    }
+
+    function aplicarPreciosHacienda(p, origen, fechaFmt) {
+      Object.keys(p).forEach(k => {
+        if (k.startsWith('hac_')) {
+          config[k] = p[k];
+          const el = document.getElementById('cfg_' + k);
+          if (el) el.value = p[k];
+        }
+      });
+      config.hacOrigen = origen;
+      config.hacActualizadoEn = fechaFmt;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); } catch (e) {}
+      renderEstadoHacienda();
+      sincronizarDesdeCategoria(false);
+    }
+
+    // =========================================================================
+    // 5. MOTOR 1: RODEO DE VACAS / FEEDLOT
+    // =========================================================================
+    function cambiarCategoria() {
+      sincronizarDesdeCategoria(true);
+    }
+
+    function sincronizarDesdeCategoria(actualizarPesos = true) {
+      const catKey = document.getElementById('categoriaHacienda').value;
+      const meta = CATEGORIAS_META[catKey] || CATEGORIAS_META.novillitos_260_300;
+      const pCompra = obtenerValorHaciendaInput(meta.compraKey);
+      const pVenta = obtenerValorHaciendaInput(meta.ventaKey);
+
+      document.getElementById('precioCompra').value = pCompra;
+      document.getElementById('precioVenta').value = pVenta;
+
+      if (actualizarPesos) {
+        document.getElementById('pesoIni').value = meta.pesoIniDefault;
+        document.getElementById('pesoFin').value = meta.pesoFinDefault;
+      }
+
+      const compraLabel = CATEGORIAS_META[catKey]?.label || 'Categoría';
+      const ventaCategoriaObj = Object.values(CATEGORIAS_META).find(m => m.ventaKey === meta.ventaKey);
+      const ventaLabel = ventaCategoriaObj ? ventaCategoriaObj.label : 'Referencia';
+
+      document.getElementById('categoriaInfoAyuda').textContent =
+        `Compra: ${compraLabel} (${fmtARS(pCompra)}/kg) → Venta ref.: ${ventaLabel} (${fmtARS(pVenta)}/kg)`;
+
+      calcularFeedlot();
+    }
+
+    function setDietaFeedlot(tipo) {
+      dietaRecria = tipo;
+      const btnSil = document.getElementById('optSilaje');
+      const btnCon = document.getElementById('optConcentrado');
+      const chkSil = document.getElementById('checkSilaje');
+      const chkCon = document.getElementById('checkConcentrado');
+
+      if (tipo === 'silaje') {
+        btnSil.className = 'option-card text-left p-3 rounded-xl border-2 border-[#005AA7] bg-[#F4F7FA] cursor-pointer';
+        btnSil.querySelector('strong').className = 'text-sm font-bold text-[#005AA7]';
+        chkSil.classList.remove('hidden');
+        chkSil.classList.add('flex');
+
+        btnCon.className = 'option-card text-left p-3 rounded-xl border-2 border-slate-200 bg-white cursor-pointer';
+        btnCon.querySelector('strong').className = 'text-sm font-bold text-slate-800';
+        chkCon.classList.add('hidden');
+        chkCon.classList.remove('flex');
+      } else {
+        btnCon.className = 'option-card text-left p-3 rounded-xl border-2 border-[#005AA7] bg-[#F4F7FA] cursor-pointer';
+        btnCon.querySelector('strong').className = 'text-sm font-bold text-[#005AA7]';
+        chkCon.classList.remove('hidden');
+        chkCon.classList.add('flex');
+
+        btnSil.className = 'option-card text-left p-3 rounded-xl border-2 border-slate-200 bg-white cursor-pointer';
+        btnSil.querySelector('strong').className = 'text-sm font-bold text-slate-800';
+        chkSil.classList.add('hidden');
+        chkSil.classList.remove('flex');
+      }
+      calcularFeedlot();
+    }
+
+    function setEnvaseFeedlot(tipo) {
+      envase = tipo;
+      const btnGra = document.getElementById('optGranel');
+      const btnBol = document.getElementById('optBolsa');
+
+      if (tipo === 'granel') {
+        btnGra.className = 'option-card p-3 rounded-xl border-2 border-[#005AA7] bg-[#F4F7FA] text-center cursor-pointer';
+        btnGra.querySelector('strong').className = 'block text-sm font-bold text-[#005AA7]';
+        btnBol.className = 'option-card p-3 rounded-xl border-2 border-slate-200 bg-white text-center cursor-pointer';
+        btnBol.querySelector('strong').className = 'block text-sm font-bold text-slate-800';
+      } else {
+        btnBol.className = 'option-card p-3 rounded-xl border-2 border-[#005AA7] bg-[#F4F7FA] text-center cursor-pointer';
+        btnBol.querySelector('strong').className = 'block text-sm font-bold text-[#005AA7]';
+        btnGra.className = 'option-card p-3 rounded-xl border-2 border-slate-200 bg-white text-center cursor-pointer';
+        btnGra.querySelector('strong').className = 'block text-sm font-bold text-slate-800';
+      }
+      calcularFeedlot();
+    }
+
+    function cambiarEtapa() {
+      const et = document.getElementById('etapa').value;
+      const bloqueDieta = document.getElementById('bloqueDietaRecria');
+      if (et === 'recria' || et === 'completo') {
+        bloqueDieta.classList.remove('hidden');
+      } else {
+        bloqueDieta.classList.add('hidden');
+      }
+      calcularFeedlot();
+    }
+
+    function calcularEtapaSimpleFeedlot(tipo, kgGanar, precios) {
+      let c40 = 0, c15 = 0, maiz = 0, silaje = 0, conv = 0, adpv = 0;
+
+      if (tipo === 'destete') {
+        c40 = 400; maiz = 600; conv = 3.50; adpv = 1.30;
+      } else if (tipo === 'recria') {
+        if (dietaRecria === 'silaje') {
+          c40 = 145; maiz = 55; silaje = 800; conv = 9.00; adpv = 1.05;
+        } else {
+          c40 = 250; maiz = 750; silaje = 0; conv = 6.50; adpv = 1.05;
+        }
+      } else if (tipo === 'terminacion') {
+        c15 = 150; maiz = 850; conv = 11.00; adpv = 1.60;
+      }
+
+      const kgAlimTotal = kgGanar * conv;
+      const dias = adpv > 0 ? (kgGanar / adpv) : 0;
+
+      const kgC40 = kgAlimTotal * (c40 / 1000);
+      const kgC15 = kgAlimTotal * (c15 / 1000);
+      const kgMaiz = kgAlimTotal * (maiz / 1000);
+      const kgSilaje = kgAlimTotal * (silaje / 1000);
+
+      const costo = (kgC40 * precios.pC40) + (kgC15 * precios.pC15) + (kgMaiz * precios.pMaiz) + (kgSilaje * precios.pSilaje);
+
+      return { kgAlimTotal, dias, kgC40, kgC15, kgMaiz, kgSilaje, costo };
+    }
+
+    function calcularFeedlot() {
+      const tc = parseFloat(document.getElementById('cfg_tc').value) || config.tc;
+      const pMaiz = parseFloat(document.getElementById('cfg_maiz').value) || config.maiz;
+      const pSilaje = parseFloat(document.getElementById('cfg_silaje').value) || config.silaje;
+      const uC40 = envase === 'granel'
+        ? (parseFloat(document.getElementById('cfg_c40_g').value) || config.c40_g)
+        : (parseFloat(document.getElementById('cfg_c40_b').value) || config.c40_b);
+      const uC15 = envase === 'granel'
+        ? (parseFloat(document.getElementById('cfg_c15_g').value) || config.c15_g)
+        : (parseFloat(document.getElementById('cfg_c15_b').value) || config.c15_b);
+
+      const precios = { pMaiz, pSilaje, pC40: uC40 * tc, pC15: uC15 * tc };
+
+      const catKey = document.getElementById('categoriaHacienda').value;
+      const categoriaNombre = CATEGORIAS_META[catKey]?.label || 'Categoría';
+      const et = document.getElementById('etapa').value;
+      const cabezas = Math.max(1, parseInt(document.getElementById('cabezas').value, 10) || 1);
+      const pesoIni = Math.max(0, parseFloat(document.getElementById('pesoIni').value) || 0);
+      const pesoFin = Math.max(0, parseFloat(document.getElementById('pesoFin').value) || 0);
+      const pCompra = Math.max(0, parseFloat(document.getElementById('precioCompra').value) || 0);
+      const pVenta = Math.max(0, parseFloat(document.getElementById('precioVenta').value) || 0);
+
+      const kgGanarTotal = Math.max(0, pesoFin - pesoIni);
+      let res = { kgAlimTotal: 0, dias: 0, kgC40: 0, kgC15: 0, kgMaiz: 0, kgSilaje: 0, costo: 0 };
+
+      if (et !== 'completo') {
+        res = calcularEtapaSimpleFeedlot(et, kgGanarTotal, precios);
+      } else {
+        const factor = kgGanarTotal / 480;
+        const r1 = calcularEtapaSimpleFeedlot('destete', 100 * factor, precios);
+        const r2 = calcularEtapaSimpleFeedlot('recria', 180 * factor, precios);
+        const r3 = calcularEtapaSimpleFeedlot('terminacion', 200 * factor, precios);
+        ['kgAlimTotal', 'dias', 'kgC40', 'kgC15', 'kgMaiz', 'kgSilaje', 'costo'].forEach(k => {
+          res[k] = r1[k] + r2[k] + r3[k];
+        });
+      }
+
+      const valorKgGanadosCab = kgGanarTotal * pVenta;
+      const valorKgGanadosLote = valorKgGanadosCab * cabezas;
+      const valorKgTotalesCab = pesoFin * pVenta;
+      const valorKgTotalesLote = valorKgTotalesCab * cabezas;
+
+      const costoKgGanado = kgGanarTotal > 0 ? (res.costo / kgGanarTotal) : 0;
+      const margenSoloAlimCab = valorKgGanadosCab - res.costo;
+      const costoCompraCab = pesoIni * pCompra;
+      const gananciaNetaCab = valorKgTotalesCab - costoCompraCab - res.costo;
+      const gananciaNetaLote = gananciaNetaCab * cabezas;
+      const puntoEquilibrioVenta = pesoFin > 0 ? ((costoCompraCab + res.costo) / pesoFin) : 0;
+
+      document.getElementById('subKgGanadosBadge').textContent = `${fmtDec(kgGanarTotal, 0)} kg × ${fmtARS(pVenta)}/kg`;
+      document.getElementById('resValorKgGanadosCab').innerHTML = `${fmtARS(valorKgGanadosCab)} <span class="text-xs font-semibold text-slate-600">/ animal</span>`;
+      document.getElementById('resValorKgGanadosLote').textContent = `Total lote (${cabezas} cab.): ${fmtARS(valorKgGanadosLote)}`;
+
+      document.getElementById('subKgTotalesBadge').textContent = `${fmtDec(pesoFin, 0)} kg × ${fmtARS(pVenta)}/kg`;
+      document.getElementById('resValorKgTotalesCab').innerHTML = `${fmtARS(valorKgTotalesCab)} <span class="text-xs font-semibold text-slate-500">/ animal</span>`;
+      document.getElementById('resValorKgTotalesLote').textContent = `Total lote (${cabezas} cab.): ${fmtARS(valorKgTotalesLote)}`;
+
+      document.getElementById('badgeDias').textContent = `${Math.round(res.dias)} días est. (${fmtDec(kgGanarTotal, 0)} kg ganados)`;
+      document.getElementById('resCostoCab').textContent = fmtARS(res.costo);
+      document.getElementById('resCostoKg').textContent = `Costo/kg ganado: ${fmtARS(costoKgGanado)}`;
+      document.getElementById('resCostoLote').textContent = fmtARS(res.costo * cabezas);
+
+      const tonTotales = (res.kgAlimTotal * cabezas) / 1000;
+      document.getElementById('resTonTotales').textContent = `${fmtDec(tonTotales, 1)} Toneladas totales`;
+
+      document.getElementById('resMargenCab').textContent = fmtARS(gananciaNetaCab);
+      document.getElementById('resMargenAlim').textContent = `Margen s/ alim.: ${fmtARS(margenSoloAlimCab)}`;
+      document.getElementById('resMargenLote').textContent = fmtARS(gananciaNetaLote);
+      document.getElementById('resPEq').textContent = `P. Equilibrio Venta: ${fmtARS(puntoEquilibrioVenta)}/kg`;
+
+      const cardCab = document.getElementById('cardMargenCab');
+      const cardLot = document.getElementById('cardMargenLote');
+      if (gananciaNetaCab >= 0) {
+        cardCab.className = 'kpi-highlight bg-[#eef5fc] border border-[#91B6D8] rounded-xl p-4';
+        cardCab.querySelector('div:nth-child(2)').className = 'text-2xl font-extrabold text-[#005AA7] mt-1';
+        cardLot.className = 'kpi-highlight bg-[#eef5fc] border border-[#91B6D8] rounded-xl p-4';
+        cardLot.querySelector('div:nth-child(2)').className = 'text-2xl font-extrabold text-[#005AA7] mt-1';
+      } else {
+        cardCab.className = 'bg-red-50 border border-red-200 rounded-xl p-4';
+        cardCab.querySelector('div:nth-child(2)').className = 'text-2xl font-extrabold text-red-700 mt-1';
+        cardLot.className = 'bg-red-50 border border-red-200 rounded-xl p-4';
+        cardLot.querySelector('div:nth-child(2)').className = 'text-2xl font-extrabold text-red-700 mt-1';
+      }
+
+      const compraLote = costoCompraCab * cabezas;
+      const alimentoLote = res.costo * cabezas;
+      const ventaLote = valorKgTotalesLote;
+      document.getElementById('resIngresoTotalBadge').textContent = `Venta Total Lote: ${fmtARS(ventaLote)}`;
+
+      const baseGrafico = Math.max(ventaLote, compraLote + alimentoLote, 1);
+      const pctCompra = Math.max(0, (compraLote / baseGrafico) * 100);
+      const pctAlimento = Math.max(0, (alimentoLote / baseGrafico) * 100);
+      const pctGanancia = gananciaNetaLote > 0 ? Math.max(0, (gananciaNetaLote / baseGrafico) * 100) : 0;
+
+      document.getElementById('barCompra').style.width = `${pctCompra.toFixed(1)}%`;
+      document.getElementById('barAlimento').style.width = `${pctAlimento.toFixed(1)}%`;
+      document.getElementById('barGanancia').style.width = `${pctGanancia.toFixed(1)}%`;
+      document.getElementById('lblPctCompra').textContent = `${pctCompra.toFixed(0)}%`;
+      document.getElementById('lblPctAlimento').textContent = `${pctAlimento.toFixed(0)}%`;
+
+      if (gananciaNetaLote >= 0) {
+        document.getElementById('lblPctGanancia').textContent = `${pctGanancia.toFixed(0)}%`;
+        document.getElementById('lblPctGanancia').className = 'text-[#005AA7]';
+        document.getElementById('dotGanancia').className = 'w-2.5 h-2.5 rounded-full bg-[#005AA7] shrink-0';
+      } else {
+        document.getElementById('lblPctGanancia').textContent = 'Déficit';
+        document.getElementById('lblPctGanancia').className = 'text-red-700';
+        document.getElementById('dotGanancia').className = 'w-2.5 h-2.5 rounded-full bg-red-600 shrink-0';
+      }
+
+      const filas = [
+        { nombre: 'Concentrado Proteico 40%', precio: precios.pC40, kgCab: res.kgC40 },
+        { nombre: 'Concentrado Terminación 15%', precio: precios.pC15, kgCab: res.kgC15 },
+        { nombre: 'Maíz Entero', precio: precios.pMaiz, kgCab: res.kgMaiz },
+        { nombre: 'Silaje de Maíz', precio: precios.pSilaje, kgCab: res.kgSilaje }
+      ];
+
+      const tbody = document.getElementById('tablaInsumosFeedlot');
+      tbody.innerHTML = '';
+      const insumosActivos = [];
+
+      filas.forEach(f => {
+        if (f.kgCab > 0) {
+          const ton = (f.kgCab * cabezas) / 1000;
+          const inv = f.kgCab * cabezas * f.precio;
+          insumosActivos.push({ nombre: f.nombre, precio: f.precio, ton, inv });
+          tbody.innerHTML += `
+            <tr class="hover:bg-[#F4F7FA]/70">
+              <td class="py-2.5 px-3 font-medium text-slate-800">${f.nombre}</td>
+              <td class="py-2.5 px-3 text-right text-slate-600 tabular-nums">${fmtARS(f.precio)}</td>
+              <td class="py-2.5 px-3 text-right font-semibold text-slate-800 tabular-nums">${fmtDec(ton, 2)} t</td>
+              <td class="py-2.5 px-3 text-right font-bold text-[#005AA7] tabular-nums">${fmtARS(inv)}</td>
+            </tr>
+          `;
+        }
+      });
+
+      const dietaTexto = (et === 'recria' || et === 'completo')
+        ? (dietaRecria === 'silaje' ? 'Con Silaje y Concentrado' : 'Solo Concentrados y Maíz')
+        : 'Estándar de Etapa';
+      const envaseTexto = envase === 'granel' ? 'A Granel' : 'En Bolsa';
+
+      document.getElementById('notaTecnicaFeedlot').innerHTML =
+        `<strong>Resumen técnico (${config.empresa}):</strong> Categoría <strong>${categoriaNombre}</strong> · Compra (${pesoIni} kg × ${fmtARS(pCompra)}) = ${fmtARS(costoCompraCab)}/cab · ` +
+        `Kilos ganados (${fmtDec(kgGanarTotal, 0)} kg × ${fmtARS(pVenta)}) = ${fmtARS(valorKgGanadosCab)}/cab · ` +
+        `Venta total (${pesoFin} kg × ${fmtARS(pVenta)}) = ${fmtARS(valorKgTotalesCab)}/cab.`;
+
+      ultimoCalcFeedlot = {
+        categoriaNombre,
+        etapaNombre: document.getElementById('etapa').selectedOptions[0]?.textContent || et,
+        etapaKey: et,
+        cabezas,
+        pesoIni,
+        pesoFin,
+        kgGanarTotal,
+        pVenta,
+        valorKgGanadosCab,
+        valorKgGanadosLote,
+        valorKgTotalesCab,
+        valorKgTotalesLote,
+        dietaTexto,
+        envaseTexto,
+        dias: Math.round(res.dias),
+        costoAlimCab: res.costo,
+        costoAlimLote: res.costo * cabezas,
+        costoKgGanado,
+        margenSoloAlimCab,
+        gananciaNetaCab,
+        gananciaNetaLote,
+        puntoEquilibrioVenta,
+        insumosActivos
+      };
+    }
+
+    // =========================================================================
+    // 6. MOTOR 2: GALLINAS PONEDORAS (37 DIETAS EXACTAS + CICLO 493 DÍAS)
+    // =========================================================================
+    function obtenerPreciosMateriasPrimasPonedoras() {
+      const pMaizBase = parseFloat(document.getElementById('cfg_maiz')?.value) || config.maiz;
+      const leerMP = key => parseFloat(document.getElementById('cfg_mp_' + key)?.value) || config['mp_' + key] || DEFAULT_CONFIG['mp_' + key];
+
+      return {
+        maiz: pMaizBase * 1000,
+        afrechillo: leerMP('afrechillo'),
+        girasol: leerMP('girasol'),
+        exp_soja: leerMP('exp_soja'),
+        soja_des: leerMP('soja_des'),
+        harina_soja: leerMP('harina_soja'),
+        conc_pon: leerMP('conc_pon'),
+        conc_par: leerMP('conc_par'),
+        conchilla: leerMP('conchilla'),
+        sup_ba1: leerMP('sup_ba1'),
+        pmx_nqn: leerMP('pmx_nqn'),
+        biocontrol3: leerMP('biocontrol3'),
+        balanceado: leerMP('balanceado'),
+        nucleo_prot: leerMP('nucleo_prot')
+      };
+    }
+
+    function calcularCostoToneladaDieta(dietaObj, preciosMP) {
+      let total = 0;
+      Object.entries(dietaObj.ingredientes).forEach(([mpKey, kgPorTn]) => {
+        total += (kgPorTn / 1000) * (preciosMP[mpKey] || 0);
+      });
+      return total;
+    }
+
+    function setModoPrecioHuevo(modo) {
+      ponModoPrecio = modo;
+      const btnARS = document.getElementById('btnPonModoARS');
+      const btnUSD = document.getElementById('btnPonModoUSD');
+      if (modo === 'ARS') {
+        btnARS.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#005AA7] text-white cursor-pointer';
+        btnUSD.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-700 cursor-pointer';
+      } else {
+        btnUSD.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#005AA7] text-white cursor-pointer';
+        btnARS.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-700 cursor-pointer';
+      }
+      calcularPonedoras();
+    }
+
+    function onCambioPrecioHuevoARS() {
+      ponModoPrecio = 'ARS';
+      setModoPrecioHuevo('ARS');
+    }
+
+    function onCambioPrecioHuevoUSD() {
+      ponModoPrecio = 'USD';
+      setModoPrecioHuevo('USD');
+    }
+
+    function cambiarEtapaPonedoras() {
+      const etapaKey = document.getElementById('pon_etapa').value;
+      const etapaObj = PONEDORAS_ETAPAS[etapaKey] || PONEDORAS_ETAPAS.fase0;
+
+      document.getElementById('pon_postura').value = etapaObj.postura;
+      document.getElementById('pon_consumo').value = etapaObj.consumo.toFixed(3);
+      poblarDropdownDietasPonedoras(etapaKey);
+      calcularPonedoras();
+    }
+
+    function poblarDropdownDietasPonedoras(etapaKey) {
+      const etapaObj = PONEDORAS_ETAPAS[etapaKey] || PONEDORAS_ETAPAS.fase0;
+      const preciosMP = obtenerPreciosMateriasPrimasPonedoras();
+      const sel = document.getElementById('pon_dieta');
+      const idxActual = ponDietaPorEtapa[etapaKey] ?? 0;
+
+      sel.innerHTML = '';
+      etapaObj.dietas.forEach((d, idx) => {
+        const costoTn = calcularCostoToneladaDieta(d, preciosMP);
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${d.nombre} — ${fmtARS(costoTn)}/tn`;
+        if (idx === idxActual) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      document.getElementById('pon_cant_dietas_lbl').textContent = `${etapaObj.dietas.length} opciones`;
+    }
+
+    function seleccionarDietaDesdeDropdown() {
+      const etapaKey = document.getElementById('pon_etapa').value;
+      const idx = parseInt(document.getElementById('pon_dieta').value, 10) || 0;
+      ponDietaPorEtapa[etapaKey] = idx;
+      calcularPonedoras();
+    }
+
+    function cambiarDietaDesdeTablaCiclo(etapaKey, idxStr) {
+      ponDietaPorEtapa[etapaKey] = parseInt(idxStr, 10) || 0;
+      if (document.getElementById('pon_etapa').value === etapaKey) {
+        poblarDropdownDietasPonedoras(etapaKey);
+      }
+      calcularPonedoras();
+    }
+
+    function calcularPonedoras() {
+      const tc = parseFloat(document.getElementById('cfg_tc').value) || config.tc;
+      const aves = Math.max(1, parseInt(document.getElementById('pon_aves').value, 10) || 2000);
+      const etapaKey = document.getElementById('pon_etapa').value;
+      const etapaObj = PONEDORAS_ETAPAS[etapaKey] || PONEDORAS_ETAPAS.fase0;
+      const preciosMP = obtenerPreciosMateriasPrimasPonedoras();
+
+      if (document.getElementById('pon_dieta').options.length !== etapaObj.dietas.length) {
+        poblarDropdownDietasPonedoras(etapaKey);
+      }
+
+      const dietaIdx = ponDietaPorEtapa[etapaKey] ?? 0;
+      const dietaObj = etapaObj.dietas[dietaIdx] || etapaObj.dietas[0];
+      const costoTn = calcularCostoToneladaDieta(dietaObj, preciosMP);
+      const costoKg = costoTn / 1000;
+
+      const posturaPct = Math.max(0, Math.min(100, parseFloat(document.getElementById('pon_postura').value) || 0));
+      const consumoAveDia = Math.max(0.001, parseFloat(document.getElementById('pon_consumo').value) || etapaObj.consumo);
+
+      let precioDocARS = parseFloat(document.getElementById('pon_precio_doc_ars').value) || 0;
+      let precioDocUSD = parseFloat(document.getElementById('pon_precio_doc_usd').value) || 0;
+
+      if (ponModoPrecio === 'ARS') {
+        precioDocUSD = tc > 0 ? (precioDocARS / tc) : 0;
+        document.getElementById('pon_precio_doc_usd').value = precioDocUSD.toFixed(2);
+      } else {
+        precioDocARS = precioDocUSD * tc;
+        document.getElementById('pon_precio_doc_ars').value = Math.round(precioDocARS);
+      }
+
+      document.getElementById('pon_precio_info').textContent =
+        `Equivalencia activa: ${fmtARS(precioDocARS)} / docena = ${fmtUSD(precioDocUSD)} (TC: $${fmtDec(tc, 2)})`;
+
+      // Chips fórmula seleccionada
+      document.getElementById('pon_nutri_badge').textContent = `PB ${dietaObj.pb} · ${dietaObj.em}`;
+      const chipsEl = document.getElementById('pon_formula_chips');
+      chipsEl.innerHTML = '';
+      Object.entries(dietaObj.ingredientes).forEach(([mpKey, kgTn]) => {
+        chipsEl.innerHTML += `
+          <span class="bg-white border border-[#91B6D8]/80 text-slate-800 px-2 py-0.5 rounded-md font-medium">
+            <strong class="text-[#005AA7]">${kgTn} kg</strong> ${MP_LABELS[mpKey] || mpKey}
+          </span>
+        `;
+      });
+
+      // Producción, costos y ganancia de la etapa seleccionada
+      const dias = etapaObj.dias;
+      const huevosDia = aves * (posturaPct / 100);
+      const docenasDia = huevosDia / 12;
+      const docenasMes = docenasDia * 30;
+      const docenasEtapa = docenasDia * dias;
+
+      const ingresoDia = docenasDia * precioDocARS;
+      const ingresoMes = docenasMes * precioDocARS;
+      const ingresoEtapa = docenasEtapa * precioDocARS;
+
+      const consumoDiaKg = aves * consumoAveDia;
+      const consumoMesTn = (consumoDiaKg * 30) / 1000;
+      const consumoTotEtapaTn = (consumoDiaKg * dias) / 1000;
+
+      const gastoDia = consumoDiaKg * costoKg;
+      const gastoMes = consumoMesTn * costoTn;
+      const gastoTotEtapa = consumoTotEtapaTn * costoTn;
+
+      const gananciaDia = ingresoDia - gastoDia;
+      const gananciaSemanal = gananciaDia * 7;
+      const gananciaSemanalUSD = tc > 0 ? (gananciaSemanal / tc) : 0;
+      const gananciaMes = ingresoMes - gastoMes;
+      const gananciaEtapa = ingresoEtapa - gastoTotEtapa;
+      const gananciaAveMes = aves > 0 ? (gananciaMes / aves) : 0;
+
+      // Ciclo completo 493 días (sumando todas las etapas con sus dietas elegidas)
+      let cicloConsumoTn = 0;
+      let cicloGastoTotal = 0;
+      let cicloIngresoTotal = 0;
+
+      const tbodyEtapas = document.getElementById('tablaEtapasPonedoras');
+      tbodyEtapas.innerHTML = '';
+
+      Object.entries(PONEDORAS_ETAPAS).forEach(([eKey, eVal]) => {
+        const esActual = eKey === etapaKey;
+        const dIdx = ponDietaPorEtapa[eKey] ?? 0;
+        const dSel = eVal.dietas[dIdx] || eVal.dietas[0];
+        const cTn = calcularCostoToneladaDieta(dSel, preciosMP);
+
+        const consAve = esActual ? consumoAveDia : eVal.consumo;
+        const postPct = esActual ? posturaPct : eVal.postura;
+
+        const consTnEtapa = (aves * consAve * eVal.dias) / 1000;
+        const gastoEt = consTnEtapa * cTn;
+        const docDiaEt = (aves * (postPct / 100)) / 12;
+        const ingEt = docDiaEt * eVal.dias * precioDocARS;
+        const ganSemEt = ((docDiaEt * precioDocARS) - ((aves * consAve * cTn) / 1000)) * 7;
+
+        cicloConsumoTn += consTnEtapa;
+        cicloGastoTotal += gastoEt;
+        cicloIngresoTotal += ingEt;
+
+        const opcionesSelect = eVal.dietas.map((optD, i) => {
+          const pOpt = calcularCostoToneladaDieta(optD, preciosMP);
+          return `<option value="${i}" ${i === dIdx ? 'selected' : ''}>${optD.nombre.split('(')[0].trim()} (${fmtARS(pOpt)}/t)</option>`;
+        }).join('');
+
+        tbodyEtapas.innerHTML += `
+          <tr class="${esActual ? 'bg-[#eef5fc] font-semibold' : 'hover:bg-[#F4F7FA]/70'}">
+            <td class="py-1.5 px-2 ${esActual ? 'text-[#005AA7] font-bold' : 'text-slate-800'}">
+              ${eVal.nombre} <span class="text-[10px] text-slate-500">(${eVal.dias}d)</span>
+            </td>
+            <td class="py-1.5 px-2">
+              <select onchange="cambiarDietaDesdeTablaCiclo('${eKey}', this.value)"
+                class="w-full max-w-[205px] px-1.5 py-1 rounded-lg border border-[#91B6D8] bg-white text-[11px] font-medium text-slate-800">
+                ${opcionesSelect}
+              </select>
+            </td>
+            <td class="py-1.5 px-2 text-right tabular-nums text-slate-700">${fmtDec(consTnEtapa, 2)} t</td>
+            <td class="py-1.5 px-2 text-right tabular-nums font-semibold text-slate-800">${fmtARS(gastoEt)}</td>
+            <td class="py-1.5 px-2 text-right tabular-nums font-bold ${ganSemEt >= 0 ? 'text-[#005AA7]' : 'text-red-600'}">${fmtARS(ganSemEt)}</td>
+          </tr>
+        `;
+      });
+
+      const cicloGananciaNeta = cicloIngresoTotal - cicloGastoTotal;
+
+      document.getElementById('pon_badge_etapa').textContent = `${dias} días · Dieta ${fmtARS(costoTn)}/tn`;
+      document.getElementById('pon_res_docenas_mes').textContent = `${fmtDec(docenasMes, 0)} doc/mes`;
+      document.getElementById('pon_res_ingreso_mes').textContent = fmtARS(ingresoMes);
+      document.getElementById('pon_res_ingreso_etapa').textContent =
+        `Ingreso total etapa (${dias} d): ${fmtARS(ingresoEtapa)} (${fmtDec(docenasEtapa, 0)} doc)`;
+
+      document.getElementById('pon_res_costo_kg_lbl').textContent = `${fmtARS(costoKg)}/kg`;
+      document.getElementById('pon_res_gasto_mes').textContent = fmtARS(gastoMes);
+      document.getElementById('pon_res_ton_mes').textContent =
+        `${fmtDec(consumoMesTn, 2)} tn/mes · Etapa: ${fmtDec(consumoTotEtapaTn, 2)} tn (${fmtARS(gastoTotEtapa)})`;
+
+      document.getElementById('pon_res_gan_mes').textContent = fmtARS(gananciaMes);
+      document.getElementById('pon_res_gan_ave_mes').textContent = `${fmtARS(gananciaAveMes)} / gallina / mes`;
+      document.getElementById('pon_res_gan_sem').textContent = fmtARS(gananciaSemanal);
+      document.getElementById('pon_res_gan_sem_usd').textContent = `${fmtUSD(gananciaSemanalUSD)} / semana`;
+      document.getElementById('pon_res_gan_etapa').textContent = fmtARS(gananciaEtapa);
+      document.getElementById('pon_res_margen_ciclo').textContent = `Ciclo 493 d neto: ${fmtARS(cicloGananciaNeta)}`;
+      document.getElementById('pon_ciclo_resumen_badge').textContent =
+        `Total Ciclo 493 d: ${fmtDec(cicloConsumoTn, 2)} tn · Gasto: ${fmtARS(cicloGastoTotal)}`;
+
+      // Tabla de insumos de la etapa seleccionada
+      const tbodyIns = document.getElementById('tablaInsumosPonedoras');
+      tbodyIns.innerHTML = '';
+      const insumosEtapaActivos = [];
+
+      Object.entries(dietaObj.ingredientes).forEach(([mpKey, kgPorTn]) => {
+        const nombreMP = MP_LABELS[mpKey] || mpKey;
+        const tonMP = consumoTotEtapaTn * (kgPorTn / 1000);
+        const invMP = tonMP * (preciosMP[mpKey] || 0);
+        insumosEtapaActivos.push({ nombre: nombreMP, kgPorTn, ton: tonMP, inv: invMP });
+
+        tbodyIns.innerHTML += `
+          <tr class="hover:bg-[#F4F7FA]/70">
+            <td class="py-2 px-2.5 font-medium text-slate-800">${nombreMP}</td>
+            <td class="py-2 px-2.5 text-right text-slate-600 tabular-nums">${kgPorTn} kg/t</td>
+            <td class="py-2 px-2.5 text-right font-semibold text-slate-800 tabular-nums">${fmtDec(tonMP, 2)} t</td>
+            <td class="py-2 px-2.5 text-right font-bold text-[#005AA7] tabular-nums">${fmtARS(invMP)}</td>
+          </tr>
+        `;
+      });
+
+      document.getElementById('notaTecnicaPonedoras').innerHTML =
+        `<strong>Resumen técnico (${config.empresa}):</strong> Lote de <strong>${aves.toLocaleString('es-AR')} gallinas</strong> en <strong>${etapaObj.nombre}</strong> (${dias} días, ${posturaPct}% postura) · ` +
+        `Dieta <strong>${dietaObj.nombre}</strong> (${fmtARS(costoTn)}/tn) · Ganancia neta mensual: <strong>${fmtARS(gananciaMes)}</strong> (${fmtARS(gananciaSemanal)}/semana).`;
+
+      ultimoCalcPonedoras = {
+        aves,
+        etapaNombre: etapaObj.nombre,
+        dias,
+        posturaPct,
+        dietaNombre: dietaObj.nombre,
+        costoTn,
+        precioDocARS,
+        precioDocUSD,
+        docenasMes,
+        ingresoMes,
+        consumoTotEtapaTn,
+        consumoMesTn,
+        gastoMes,
+        gastoTotEtapa,
+        gananciaMes,
+        gananciaSemanal,
+        gananciaSemanalUSD,
+        gananciaEtapa,
+        cicloGananciaNeta,
+        insumosEtapaActivos
+      };
+    }
+
+    // =========================================================================
+    // 7. MOTOR 3: TAMBO — TRADICIONAL (27 L FIJOS) VS. AUTOCONSUMO (35 L FIJOS)
+    // =========================================================================
+    function setSistemaTambo(sistema) {
+      tamboSistemaActivo = sistema;
+      const btnTrad = document.getElementById('optTamboTrad');
+      const btnAuto = document.getElementById('optTamboAuto');
+      const chkTrad = document.getElementById('checkTamboTrad');
+      const chkAuto = document.getElementById('checkTamboAuto');
+      const boxTrad = document.getElementById('boxTamboFijoTrad');
+      const boxAuto = document.getElementById('boxTamboFijoAuto');
+
+      if (sistema === 'tradicional') {
+        btnTrad.className = 'option-card text-left p-3 rounded-xl border-2 border-[#005EA8] bg-[#F4F7FA] cursor-pointer';
+        btnTrad.querySelector('strong').className = 'text-sm font-bold text-[#005EA8]';
+        chkTrad.classList.remove('hidden');
+        chkTrad.classList.add('flex');
+
+        btnAuto.className = 'option-card text-left p-3 rounded-xl border-2 border-slate-200 bg-white cursor-pointer';
+        btnAuto.querySelector('strong').className = 'text-sm font-bold text-slate-800';
+        chkAuto.classList.add('hidden');
+        chkAuto.classList.remove('flex');
+
+        boxTrad.className = 'p-2.5 rounded-xl bg-[#eef5fc] border-2 border-[#005EA8] transition';
+        boxAuto.className = 'p-2.5 rounded-xl bg-white border border-slate-200 transition';
+      } else {
+        btnAuto.className = 'option-card text-left p-3 rounded-xl border-2 border-[#005EA8] bg-[#F4F7FA] cursor-pointer';
+        btnAuto.querySelector('strong').className = 'text-sm font-bold text-[#005EA8]';
+        chkAuto.classList.remove('hidden');
+        chkAuto.classList.add('flex');
+
+        btnTrad.className = 'option-card text-left p-3 rounded-xl border-2 border-slate-200 bg-white cursor-pointer';
+        btnTrad.querySelector('strong').className = 'text-sm font-bold text-slate-800';
+        chkTrad.classList.add('hidden');
+        chkTrad.classList.remove('flex');
+
+        boxAuto.className = 'p-2.5 rounded-xl bg-[#eef5fc] border-2 border-[#005EA8] transition';
+        boxTrad.className = 'p-2.5 rounded-xl bg-white border border-slate-200 transition';
+      }
+
+      calcularTambo();
+    }
+
+    function actualizarItemTambo(idx, campo, valor) {
+      const num = Math.max(0, parseFloat(valor) || 0);
+      tamboInsumos[idx][campo] = num;
+      if (campo === 'precio' && tamboInsumos[idx].syncKey === 'concTambo') {
+        config.concTambo = num;
+        document.getElementById('cfg_conc_tambo').value = num;
+      }
+      calcularTambo();
+    }
+
+    function resetearDietaTambo() {
+      tamboInsumos = TAMBO_INSUMOS_BASE.map(item => ({ ...item }));
+      sincronizarInsumosTamboDesdeConfig();
+      calcularTambo();
+      mostrarToast('Ración base del tambo restaurada.');
+    }
+
+    function calcularTambo() {
+      const vacas = Math.max(1, parseInt(document.getElementById('tambo_vacas').value, 10) || 300);
+      const precioLeche = Math.max(0.1, parseFloat(document.getElementById('tambo_leche_precio').value) || 470);
+
+      // Producción y horas de equipo son fijas según Excel (solo ajustables por administrador)
+      const tradLitros = TAMBO_PRODUCCION_FIJA_TRAD;
+      const autoLitros = TAMBO_PRODUCCION_FIJA_AUTO;
+      const valorHoraEquipo = parseFloat(document.getElementById('cfg_tambo_hora_equipo')?.value) ?? config.tamboHoraEquipo;
+      const tradDistPct = parseFloat(document.getElementById('cfg_tambo_trad_dist')?.value) ?? config.tamboTradDist;
+      const tradHoras = parseFloat(document.getElementById('cfg_tambo_trad_horas')?.value) ?? config.tamboTradHoras;
+      const autoDistPct = parseFloat(document.getElementById('cfg_tambo_auto_dist')?.value) ?? config.tamboAutoDist;
+      const autoHoras = parseFloat(document.getElementById('cfg_tambo_auto_horas')?.value) ?? config.tamboAutoHoras;
+
+      document.getElementById('lblTamboHoraEqValor').textContent = `Hora eq.: ${fmtARS(valorHoraEquipo)}/h`;
+      document.getElementById('lblTamboMetaTrad').textContent = `🔒 ${fmtDec(tradHoras, 1)} hs equipo/día · ${fmtDec(tradDistPct, 0)}% dist.`;
+      document.getElementById('lblTamboMetaAuto').textContent = `🔒 ${fmtDec(autoHoras, 1)} hs equipo/día · ${fmtDec(autoDistPct, 0)}% dist.`;
+
+      let tradTotalMS = 0;
+      let tradCostoBase = 0;
+      let autoTotalMS = 0;
+      let autoCostoBase = 0;
+
+      const esAuto = tamboSistemaActivo === 'autoconsumo';
+      const insumosTradActivos = [];
+      const insumosAutoActivos = [];
+
+      const tbodyDietas = document.getElementById('tablaDietasInsumosTambo');
+      if (tbodyDietas) tbodyDietas.innerHTML = '';
+
+      tamboInsumos.forEach((it, idx) => {
+        tradTotalMS += it.tradMS;
+        tradCostoBase += it.tradMS * it.precio;
+        autoTotalMS += it.autoMS;
+        autoCostoBase += it.autoMS * it.precio;
+
+        if (it.tradMS > 0) {
+          insumosTradActivos.push({
+            nombre: it.nombre,
+            kgMsDia: it.tradMS,
+            precio: it.precio,
+            tonMes: (it.tradMS * vacas * 30) / 1000,
+            invMes: it.tradMS * vacas * 30 * it.precio
+          });
+        }
+
+        if (it.autoMS > 0) {
+          insumosAutoActivos.push({
+            nombre: it.nombre,
+            kgMsDia: it.autoMS,
+            precio: it.precio,
+            tonMes: (it.autoMS * vacas * 30) / 1000,
+            invMes: it.autoMS * vacas * 30 * it.precio
+          });
+        }
+
+        const msActivo = esAuto ? it.autoMS : it.tradMS;
+        const tonMesFila = (msActivo * vacas * 30) / 1000;
+        const invMesFila = msActivo * vacas * 30 * it.precio;
+        const filaActiva = msActivo > 0;
+
+        if (tbodyDietas) {
+          tbodyDietas.innerHTML += `
+            <tr class="${it.destacado && esAuto ? 'bg-[#eef5fc] font-semibold' : (filaActiva ? 'bg-white' : 'bg-slate-50/50 text-slate-400')} hover:bg-[#F4F7FA]/70">
+              <td class="py-1.5 px-2.5 ${it.destacado && esAuto ? 'text-[#005EA8] font-bold' : (filaActiva ? 'font-medium text-slate-800' : 'text-slate-400')}">${it.nombre}</td>
+              <td class="py-1.5 px-2 text-right tabular-nums text-slate-600">${fmtARS(it.precio)}</td>
+              <td class="py-1 px-2 text-right">
+                <input type="number" value="${it.tradMS}" step="0.1" min="0" onchange="actualizarItemTambo(${idx}, 'tradMS', this.value)"
+                  class="w-14 px-1.5 py-1 text-right rounded-lg border ${!esAuto && it.tradMS > 0 ? 'border-[#005EA8] bg-[#eef5fc] text-[#005EA8] font-bold' : 'border-slate-300 bg-white text-slate-700 font-semibold'} text-[11px]" />
+              </td>
+              <td class="py-1 px-2 text-right">
+                <input type="number" value="${it.autoMS}" step="0.1" min="0" onchange="actualizarItemTambo(${idx}, 'autoMS', this.value)"
+                  class="w-14 px-1.5 py-1 text-right rounded-lg border ${esAuto && it.autoMS > 0 ? 'border-[#005EA8] bg-[#eef5fc] text-[#005EA8] font-bold' : 'border-slate-300 bg-white text-slate-700 font-semibold'} text-[11px]" />
+              </td>
+              <td class="py-1.5 px-2 text-right tabular-nums ${filaActiva ? 'font-semibold text-slate-800' : 'text-slate-400'}">${fmtDec(tonMesFila, 2)} t</td>
+              <td class="py-1.5 px-2.5 text-right tabular-nums ${filaActiva ? 'font-bold text-[#005EA8]' : 'text-slate-400'}">${fmtARS(invMesFila)}</td>
+            </tr>
+          `;
+        }
+      });
+
+      // Chips resumen de la ración activa en la columna izquierda
+      const insumosSeleccionados = esAuto ? insumosAutoActivos : insumosTradActivos;
+      const totalMsActivo = esAuto ? autoTotalMS : tradTotalMS;
+      const chipsTambo = document.getElementById('tambo_formula_chips');
+      if (chipsTambo) {
+        chipsTambo.innerHTML = '';
+        insumosSeleccionados.forEach(ins => {
+          chipsTambo.innerHTML += `
+            <span class="bg-white border border-[#91B6D8]/80 text-slate-800 px-2 py-0.5 rounded-md font-medium">
+              <strong class="text-[#005EA8]">${fmtDec(ins.kgMsDia, 1)} kg MS</strong> ${ins.nombre}
+            </span>
+          `;
+        });
+      }
+      document.getElementById('tambo_racion_subtitulo').textContent =
+        `${fmtDec(totalMsActivo, 1)} kg MS/vaca/día · ${esAuto ? 'Biotécnicas Autoconsumo' : 'Ración Tradicional'}`;
+      document.getElementById('tambo_ms_resumen_badge').textContent =
+        `Trad.: ${fmtDec(tradTotalMS, 1)} kg MS · Auto.: ${fmtDec(autoTotalMS, 1)} kg MS`;
+
+      const tradCostoDist = tradCostoBase * (tradDistPct / 100);
+      const tradAlimMasDist = tradCostoBase + tradCostoDist;
+      const tradEquipoDiaVaca = (valorHoraEquipo * tradHoras) / vacas;
+      const tradCostoTotalVaca = tradAlimMasDist + tradEquipoDiaVaca;
+      const tradCostoLitros = tradCostoTotalVaca / precioLeche;
+      const tradLitrosLibres = tradLitros - tradCostoLitros;
+      const tradMargenVacaDia = tradLitrosLibres * precioLeche;
+      const tradMargenRodeoDia = tradMargenVacaDia * vacas;
+      const tradMargenRodeoMes = tradMargenRodeoDia * 30;
+
+      const autoCostoDist = autoCostoBase * (autoDistPct / 100);
+      const autoAlimMasDist = autoCostoBase + autoCostoDist;
+      const autoEquipoDiaVaca = (valorHoraEquipo * autoHoras) / vacas;
+      const autoCostoTotalVaca = autoAlimMasDist + autoEquipoDiaVaca;
+      const autoCostoLitros = autoCostoTotalVaca / precioLeche;
+      const autoLitrosLibres = autoLitros - autoCostoLitros;
+      const autoMargenVacaDia = autoLitrosLibres * precioLeche;
+      const autoMargenRodeoDia = autoMargenVacaDia * vacas;
+      const autoMargenRodeoMes = autoMargenRodeoDia * 30;
+
+      const difLitrosLibres = autoLitrosLibres - tradLitrosLibres;
+      const difCostoVaca = autoCostoTotalVaca - tradCostoTotalVaca;
+      const difMargenDia = autoMargenRodeoDia - tradMargenRodeoDia;
+      const difMargenMes = autoMargenRodeoMes - tradMargenRodeoMes;
+
+      const sistemaNombre = esAuto ? 'Tambo Biotécnicas Autoconsumo' : 'Tambo Tradicional';
+      const prodFijaActiva = esAuto ? autoLitros : tradLitros;
+      const costoLitrosActivo = esAuto ? autoCostoLitros : tradCostoLitros;
+      const litrosLibresActivo = esAuto ? autoLitrosLibres : tradLitrosLibres;
+      const costoVacaActivo = esAuto ? autoCostoTotalVaca : tradCostoTotalVaca;
+      const margenVacaActivo = esAuto ? autoMargenVacaDia : tradMargenVacaDia;
+      const margenDiaActivo = esAuto ? autoMargenRodeoDia : tradMargenRodeoDia;
+      const margenMesActivo = esAuto ? autoMargenRodeoMes : tradMargenRodeoMes;
+
+      document.getElementById('tambo_titulo_resultados').textContent = `Resultados: ${sistemaNombre}`;
+      document.getElementById('tambo_badge_rodeo').textContent = `${vacas.toLocaleString('es-AR')} vacas en ordeñe · Leche ${fmtARS(precioLeche)}/L`;
+
+      const bannerEl = document.getElementById('tambo_banner_oportunidad');
+      if (esAuto) {
+        bannerEl.className = 'mb-4 p-3.5 rounded-xl bg-[#eef5fc] border border-[#91B6D8] flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+        document.getElementById('tambo_banner_titulo').textContent = 'Ventaja Seleccionada: Biotécnicas Autoconsumo (35,0 L · 0,2 hs equipo)';
+        document.getElementById('tambo_banner_sub').textContent = 'Mayor producción fija, menor desgaste de equipo (0,2 hs vs. 3,0 hs) y más litros libres.';
+        document.getElementById('tambo_banner_valor').textContent = `${difMargenMes >= 0 ? '+' : ''}${fmtARS(difMargenMes)} / mes`;
+        document.getElementById('tambo_banner_litros').textContent = `${difLitrosLibres >= 0 ? '+' : ''}${fmtDec(difLitrosLibres, 2)} L libres / vaca / día vs. Tradicional`;
+      } else {
+        bannerEl.className = 'mb-4 p-3.5 rounded-xl bg-[#FAF8F3] border border-[#C0A16B] flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+        document.getElementById('tambo_banner_titulo').textContent = 'Sistema Actual: Tambo Tradicional (27,0 L · 3,0 hs equipo)';
+        document.getElementById('tambo_banner_sub').textContent = 'Pasándote a Biotécnicas Autoconsumo (35,0 L · 0,2 hs eq.) sumarías este margen extra en tu rodeo:';
+        document.getElementById('tambo_banner_valor').textContent = `${difMargenMes >= 0 ? '+' : ''}${fmtARS(difMargenMes)} / mes extra`;
+        document.getElementById('tambo_banner_litros').textContent = `${difLitrosLibres >= 0 ? '+' : ''}${fmtDec(difLitrosLibres, 2)} L libres adicionales / vaca / día`;
+      }
+
+      document.getElementById('tambo_kpi_prod_fija_tag').textContent = `Prod. fija: ${fmtDec(prodFijaActiva, 1)} L`;
+      document.getElementById('tambo_kpi_litros_libres').textContent = `${fmtDec(litrosLibresActivo, 2)} L/día`;
+      document.getElementById('tambo_kpi_litros_comp').textContent =
+        `${fmtDec(prodFijaActiva, 1)} L fijos − ${fmtDec(costoLitrosActivo, 2)} L costo alim.`;
+
+      document.getElementById('tambo_kpi_costo_vaca').textContent = `${fmtARS(costoVacaActivo)}/día`;
+      document.getElementById('tambo_kpi_costo_comp').textContent =
+        `Equivale a ${fmtDec(costoLitrosActivo, 2)} L de leche / vaca / día`;
+
+      document.getElementById('tambo_kpi_margen_dia').textContent = `${fmtARS(margenDiaActivo)}/día`;
+      document.getElementById('tambo_kpi_margen_dia_dif').textContent =
+        `Margen post-alim. por vaca: ${fmtARS(margenVacaActivo)}/día`;
+
+      document.getElementById('tambo_kpi_margen_mes').textContent = `${fmtARS(margenMesActivo)}/mes`;
+      document.getElementById('tambo_kpi_margen_mes_dif').textContent =
+        esAuto
+          ? `Mejora vs. Tradicional: ${difMargenMes >= 0 ? '+' : ''}${fmtARS(difMargenMes)}/mes`
+          : `Potencial con Autoconsumo: ${fmtARS(autoMargenRodeoMes)}/mes`;
+
+      document.getElementById('thTamboTrad').className = !esAuto
+        ? 'py-2.5 px-3 font-extrabold text-right text-[#005EA8] bg-[#eef5fc]'
+        : 'py-2.5 px-3 font-semibold text-right';
+      document.getElementById('thTamboAuto').className = esAuto
+        ? 'py-2.5 px-3 font-extrabold text-right text-[#005EA8] bg-[#eef5fc]'
+        : 'py-2.5 px-3 font-semibold text-right';
+
+      const filasComp = [
+        { lbl: 'Total Materia Seca (kg MS/vaca/día)', t: `${fmtDec(tradTotalMS, 1)} kg`, a: `${fmtDec(autoTotalMS, 1)} kg`, d: `${(autoTotalMS - tradTotalMS) >= 0 ? '+' : ''}${fmtDec(autoTotalMS - tradTotalMS, 1)} kg` },
+        { lbl: 'Costo Alimento + Distribución ($/vaca/día)', t: fmtARS(tradAlimMasDist), a: fmtARS(autoAlimMasDist), d: `${(autoAlimMasDist - tradAlimMasDist) >= 0 ? '+' : ''}${fmtARS(autoAlimMasDist - tradAlimMasDist)}` },
+        { lbl: `Gasto Equipo Fijo (${fmtDec(tradHoras, 1)}h vs ${fmtDec(autoHoras, 1)}h/día)`, t: fmtARS(tradEquipoDiaVaca), a: fmtARS(autoEquipoDiaVaca), d: `${(autoEquipoDiaVaca - tradEquipoDiaVaca) >= 0 ? '+' : ''}${fmtARS(autoEquipoDiaVaca - tradEquipoDiaVaca)}` },
+        { lbl: 'Costo Total Alimentación ($/vaca/día)', t: fmtARS(tradCostoTotalVaca), a: fmtARS(autoCostoTotalVaca), d: `${difCostoVaca >= 0 ? '+' : ''}${fmtARS(difCostoVaca)}`, bold: true },
+        { lbl: 'Costo en Litros de Leche (L/vaca)', t: `${fmtDec(tradCostoLitros, 2)} L`, a: `${fmtDec(autoCostoLitros, 2)} L`, d: `${(autoCostoLitros - tradCostoLitros) >= 0 ? '+' : ''}${fmtDec(autoCostoLitros - tradCostoLitros, 2)} L` },
+        { lbl: 'Producción Diaria Fija (L/vaca/día)', t: `${fmtDec(tradLitros, 1)} L`, a: `${fmtDec(autoLitros, 1)} L`, d: `${(autoLitros - tradLitros) >= 0 ? '+' : ''}${fmtDec(autoLitros - tradLitros, 1)} L` },
+        { lbl: 'Litros Libres de Alimentación (L/vaca/día)', t: `${fmtDec(tradLitrosLibres, 2)} L`, a: `${fmtDec(autoLitrosLibres, 2)} L`, d: `${difLitrosLibres >= 0 ? '+' : ''}${fmtDec(difLitrosLibres, 2)} L`, highlight: true },
+        { lbl: 'Margen Post-Alimentación ($/vaca/día)', t: fmtARS(tradMargenVacaDia), a: fmtARS(autoMargenVacaDia), d: `${(autoMargenVacaDia - tradMargenVacaDia) >= 0 ? '+' : ''}${fmtARS(autoMargenVacaDia - tradMargenVacaDia)}` },
+        { lbl: 'Margen Diario del Rodeo ($/día)', t: fmtARS(tradMargenRodeoDia), a: fmtARS(autoMargenRodeoDia), d: `${difMargenDia >= 0 ? '+' : ''}${fmtARS(difMargenDia)}` },
+        { lbl: 'Margen Mensual del Rodeo a 30 días ($/mes)', t: fmtARS(tradMargenRodeoMes), a: fmtARS(autoMargenRodeoMes), d: `${difMargenMes >= 0 ? '+' : ''}${fmtARS(difMargenMes)}`, highlight: true }
+      ];
+
+      const tbodyComp = document.getElementById('tablaComparativaTambo');
+      tbodyComp.innerHTML = '';
+      filasComp.forEach(fc => {
+        tbodyComp.innerHTML += `
+          <tr class="${fc.highlight ? 'bg-[#eef5fc] font-bold' : (fc.bold ? 'font-semibold bg-slate-50/70' : 'hover:bg-[#F4F7FA]/60')}">
+            <td class="py-2 px-3 text-slate-800">${fc.lbl}</td>
+            <td class="py-2 px-3 text-right ${!esAuto ? 'text-[#005EA8] font-bold' : 'text-slate-600'} tabular-nums">${fc.t}</td>
+            <td class="py-2 px-3 text-right ${esAuto ? 'text-[#005EA8] font-bold' : 'text-slate-600'} tabular-nums">${fc.a}</td>
+            <td class="py-2 px-3 text-right font-bold text-[#00488A] tabular-nums">${fc.d}</td>
+          </tr>
+        `;
+      });
+
+      document.getElementById('tambo_titulo_insumos').textContent = `Composición de Dietas y Requerimiento Mensual — ${sistemaNombre} (30 días)`;
+
+      document.getElementById('notaTecnicaTambo').innerHTML =
+        `<strong>Resumen técnico (${config.empresa}):</strong> Sistema elegido: <strong>${sistemaNombre}</strong> (${vacas} vacas · prod. fija ${fmtDec(prodFijaActiva, 1)} L/vaca · ${fmtDec(esAuto ? autoHoras : tradHoras, 1)} hs equipo/día) · ` +
+        `Quedan <strong>${fmtDec(litrosLibresActivo, 2)} L libres/vaca/día</strong> y un margen post-alimentación de <strong>${fmtARS(margenMesActivo)}/mes</strong> ` +
+        `(diferencia Autoconsumo vs. Tradicional: <strong>${difMargenMes >= 0 ? '+' : ''}${fmtARS(difMargenMes)}/mes</strong>).`;
+
+      ultimoCalcTambo = {
+        sistemaNombre,
+        esAuto,
+        vacas,
+        precioLeche,
+        prodFijaActiva,
+        costoLitrosActivo,
+        litrosLibresActivo,
+        costoVacaActivo,
+        margenDiaActivo,
+        margenMesActivo,
+        tradLitros,
+        autoLitros,
+        tradLitrosLibres,
+        autoLitrosLibres,
+        difLitrosLibres,
+        autoMargenRodeoDia,
+        difMargenDia,
+        autoMargenRodeoMes,
+        difMargenMes,
+        insumosSeleccionados
+      };
+    }
+
+    // =========================================================================
+    // 8. VALIDACIÓN DE PRODUCTOR, RECÁLCULO GLOBAL, PDF Y WHATSAPP
+    // =========================================================================
+    function actualizarEstadoFichaProductor() {
+      const productor = document.getElementById('productorNombre').value.trim();
+      const cuit = document.getElementById('productorCuit').value.trim();
+      const telefono = document.getElementById('productorTelefono').value.trim();
+      const email = document.getElementById('productorEmail').value.trim();
+
+      const datosCompletos = Boolean(productor && cuit && telefono && email);
+      const badgeFicha = document.getElementById('estadoFichaProductor');
+      if (datosCompletos) {
+        badgeFicha.textContent = 'Ficha completa';
+        badgeFicha.className = 'text-[11px] font-semibold text-[#005AA7] bg-[#91B6D8]/35 border border-[#91B6D8] px-2.5 py-0.5 rounded-full';
+      } else {
+        badgeFicha.textContent = 'Completar campos *';
+        badgeFicha.className = 'text-[11px] font-semibold text-[#003E75] bg-[#C0A16B]/25 border border-[#C0A16B]/60 px-2.5 py-0.5 rounded-full';
+      }
+      return { productor, cuit, telefono, email, datosCompletos };
+    }
+
+    function recalcularTodo() {
+      actualizarEstadoFichaProductor();
+      renderEstadoDolar();
+      calcularFeedlot();
+      calcularPonedoras();
+      calcularTambo();
+    }
+
+    function validarDatosProductor() {
+      const f = actualizarEstadoFichaProductor();
+      const faltantes = [];
+      if (!f.productor) faltantes.push('Nombre o Razón Social');
+      if (!f.cuit) faltantes.push('CUIT');
+      if (!f.telefono) faltantes.push('Teléfono');
+      if (!f.email) faltantes.push('Correo Electrónico');
+
+      if (faltantes.length > 0) {
+        mostrarToast(`Completá: ${faltantes.join(', ')}.`, '⚠️');
+        if (!f.productor) document.getElementById('productorNombre').focus();
+        else if (!f.cuit) document.getElementById('productorCuit').focus();
+        else if (!f.telefono) document.getElementById('productorTelefono').focus();
+        else document.getElementById('productorEmail').focus();
+        return null;
+      }
+      return f;
+    }
+
+    function generarExplicacionConvenienciaPDF(prod) {
+      const boxContenido = document.getElementById('printRecContenido');
+      const boxTitulo = document.getElementById('printRecTitulo');
+      if (!boxContenido || !boxTitulo) return;
+
+      const saludo = prod && prod.productor ? `Para <strong>${prod.productor}</strong>` : 'Para tu establecimiento';
+      let titulo = '¿Qué te conviene según tu elección? — Diagnóstico Claro';
+      let parrafos = [];
+
+      if (unidadActiva === 'feedlot' && ultimoCalcFeedlot) {
+        const c = ultimoCalcFeedlot;
+        const pVenta = c.pVenta;
+        const difVentaEq = pVenta - c.puntoEquilibrioVenta;
+
+        titulo = `¿Qué te conviene en tu lote de ${c.categoriaNombre}?`;
+
+        // 1. Conveniencia de margen y precio de equilibrio
+        if (c.gananciaNetaLote >= 0) {
+          parrafos.push(
+            `<p>✅ <strong>Tu planteo es rentable:</strong> ${saludo}, con <strong>${c.cabezas} cabezas</strong> (${c.pesoIni} a ${c.pesoFin} kg en ~${c.dias} días), el costo de producir cada kilo nuevo es de <strong>${fmtARS(c.costoKgGanado)}/kg</strong> frente a un valor de venta de <strong>${fmtARS(c.pVenta)}/kg</strong>. ` +
+            `Tu precio de equilibrio es <strong>${fmtARS(c.puntoEquilibrioVenta)}/kg</strong>, dejándote un colchón favorable de <strong>${fmtARS(difVentaEq)}/kg</strong> y una ganancia neta estimada de <strong>${fmtARS(c.gananciaNetaLote)}</strong>.</p>`
+          );
+        } else {
+          parrafos.push(
+            `<p>⚠️ <strong>Atención con la relación compra/venta:</strong> ${saludo}, al precio de venta actual (${fmtARS(c.pVenta)}/kg), el lote queda por debajo del punto de equilibrio (<strong>${fmtARS(c.puntoEquilibrioVenta)}/kg</strong>). ` +
+            `Te conviene buscar un mejor precio de venta (+${fmtARS(Math.abs(difVentaEq))}/kg) o ajustar el peso final de salida para diluir el costo inicial de compra.</p>`
+          );
+        }
+
+        // 2. Conveniencia de dieta
+        if (c.etapaKey === 'recria' || c.etapaKey === 'completo') {
+          if (dietaRecria === 'silaje') {
+            parrafos.push(
+              `<p>🌾 <strong>Sobre la dieta elegida (Con Silaje):</strong> Al aprovechar silaje de maíz propio en la recría, bajás el costo por kilo de ración y cuidás la caja financiera, manteniendo una ganancia diaria estable de 1,05 kg/día.</p>`
+            );
+          } else {
+            parrafos.push(
+              `<p>🌽 <strong>Sobre la dieta elegida (Solo Concentrados):</strong> Elegiste una dieta de alta concentración energética (conversión 6,50:1) que simplifica la logística diaria sin depender de picado ni reservas voluminosas.</p>`
+            );
+          }
+        }
+
+        // 3. Conveniencia de modalidad Granel vs Bolsa
+        if (envase === 'granel') {
+          parrafos.push(
+            `<p>🚛 <strong>Modalidad A Granel:</strong> Excelente decisión para el volumen de tu lote (${c.cabezas} animales): reducís el costo por tonelada frente al embolsado y maximizás el margen neto final.</p>`
+          );
+        } else {
+          parrafos.push(
+            `<p>🛍️ <strong>Modalidad En Bolsa:</strong> Ideal si priorizás fraccionamiento exacto, almacenamiento sin silo y control de stock por tanda. Si contás con silo o tolva, pasar a <em>Granel</em> mejorará aún más tu margen.</p>`
+          );
+        }
+      } else if (unidadActiva === 'ponedoras' && ultimoCalcPonedoras) {
+        const p = ultimoCalcPonedoras;
+        const costoDocenaAlim = p.docenasMes > 0 ? (p.gastoMes / p.docenasMes) : 0;
+        const margenDocena = p.precioDocARS - costoDocenaAlim;
+
+        titulo = `¿Qué te conviene en tu galpón de ${p.aves.toLocaleString('es-AR')} gallinas?`;
+
+        if (p.posturaPct > 0) {
+          parrafos.push(
+            `<p>🥚 <strong>Rentabilidad por docena producida:</strong> ${saludo}, en <strong>${p.etapaNombre}</strong> (${p.posturaPct}% de postura) con la dieta <strong>${p.dietaNombre}</strong>, el alimento te cuesta <strong>${fmtARS(costoDocenaAlim)} por docena</strong> y la vendés a <strong>${fmtARS(p.precioDocARS)}</strong>. ` +
+            `Te quedan libres <strong>${fmtARS(margenDocena)} por docena</strong>, generando una ganancia neta de <strong>${fmtARS(p.gananciaMes)}/mes</strong> (<strong>${fmtARS(p.gananciaSemanal)}/semana</strong>).</p>`
+          );
+        } else {
+          parrafos.push(
+            `<p>🐣 <strong>Etapa de desarrollo (sin postura comercial aún):</strong> ${saludo}, en <strong>${p.etapaNombre}</strong> (${p.dias} días) el objetivo es lograr peso y uniformidad corporal con una inversión alimentaria controlada de <strong>${fmtARS(p.gastoTotEtapa)}</strong> (${fmtDec(p.consumoTotEtapaTn, 2)} toneladas) para asegurar un pico de postura alto en Fase 0.</p>`
+          );
+        }
+
+        // Comparar dieta elegida vs balanceado comercial de la misma etapa
+        const etapaKey = document.getElementById('pon_etapa').value;
+        const etapaObj = PONEDORAS_ETAPAS[etapaKey];
+        const preciosMP = obtenerPreciosMateriasPrimasPonedoras();
+        const dietaBal = etapaObj?.dietas.find(d => d.id === 'bal');
+        if (dietaBal) {
+          const costoBalTn = calcularCostoToneladaDieta(dietaBal, preciosMP);
+          const ahorroTn = costoBalTn - p.costoTn;
+          if (ahorroTn > 1000) {
+            const ahorroEtapa = ahorroTn * p.consumoTotEtapaTn;
+            parrafos.push(
+              `<p>💡 <strong>Ventaja de formular con Biotécnicas:</strong> Al preparar tu propia ración con los núcleos/concentrados elegidos en lugar de comprar balanceado comercial (${fmtARS(costoBalTn)}/tn), te ahorrás <strong>${fmtARS(ahorroTn)} por tonelada</strong>, lo que representa <strong>${fmtARS(ahorroEtapa)} extra en tu bolsillo</strong> solo en esta etapa.</p>`
+            );
+          } else {
+            parrafos.push(
+              `<p>💡 <strong>Recomendación de eficiencia:</strong> Si disponés de maíz o expeller en la zona, evaluar las dietas formuladas con premezclas y núcleos de <em>Biotécnicas Argentina</em> te permitirá bajar el costo por tonelada frente al balanceado comercial.</p>`
+            );
+          }
+        }
+      } else if (unidadActiva === 'tambo' && ultimoCalcTambo) {
+        const t = ultimoCalcTambo;
+        titulo = `¿Qué sistema te conviene para tu rodeo de ${t.vacas.toLocaleString('es-AR')} vacas?`;
+
+        if (t.esAuto) {
+          parrafos.push(
+            `<p>🥛 <strong>Elegiste Biotécnicas Autoconsumo (La opción más conveniente):</strong> ${saludo}, con este sistema cada vaca produce <strong>${fmtDec(t.prodFijaActiva, 1)} L/día</strong> y después de pagar toda la comida te quedan <strong>${fmtDec(t.litrosLibresActivo, 2)} litros libres por vaca/día</strong>, logrando un margen mensual de <strong>${fmtARS(t.margenMesActivo)}</strong>.</p>`
+          );
+          if (t.difMargenMes >= 0) {
+            parrafos.push(
+              `<p>🚀 <strong>Cuánto ganás frente al Tambo Tradicional:</strong> Al elegir Autoconsumo en lugar del sistema tradicional (27 L), sumás <strong>+${fmtDec(t.difLitrosLibres, 2)} litros libres por vaca/día</strong>, reducís el uso de tractor/mixer de 3,0 hs a solo 0,2 hs diarias y obtenés <strong>+${fmtARS(t.difMargenMes)} adicionales por mes</strong> en tu rodeo.</p>`
+            );
+          }
+        } else {
+          parrafos.push(
+            `<p>🚜 <strong>Elegiste Tambo Tradicional:</strong> ${saludo}, con una producción de <strong>${fmtDec(t.prodFijaActiva, 1)} L/día</strong> y 3,0 horas diarias de equipo de distribución, te quedan <strong>${fmtDec(t.litrosLibresActivo, 2)} litros libres por vaca/día</strong> y un margen mensual de <strong>${fmtARS(t.margenMesActivo)}</strong>.</p>`
+          );
+          if (t.difMargenMes > 0) {
+            parrafos.push(
+              `<p>💡 <strong>Oportunidad de mejora con Biotécnicas Autoconsumo:</strong> Si pasás este mismo rodeo de ${t.vacas} vacas al sistema <em>Biotécnicas Autoconsumo</em> (35 L/vaca y solo 0,2 hs de equipo), ganarías <strong>+${fmtDec(t.difLitrosLibres, 2)} litros libres extra por vaca/día</strong>, lo que equivale a <strong>+${fmtARS(t.difMargenMes)} más de ganancia cada mes</strong> simplificando la rutina diaria.</p>`
+            );
+          }
+        }
+      }
+
+      boxTitulo.textContent = titulo;
+      boxContenido.innerHTML = parrafos.join('');
+    }
+
+    function imprimirPresupuesto() {
+      const prod = validarDatosProductor();
+      if (!prod) return;
+      generarExplicacionConvenienciaPDF(prod);
+      sincronizarLogoImpresion(obtenerLogoActivo());
+      const fechaHoy = new Date().toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      const unidadNombre = unidadActiva === 'feedlot' ? 'Rodeo / Feedlot' : (unidadActiva === 'ponedoras' ? 'Gallinas Ponedoras' : 'Tambo Tradicional vs. Autoconsumo');
+      document.getElementById('printMetaInfo').textContent =
+        `Unidad: ${unidadNombre} | Fecha: ${fechaHoy} | Cliente: ${prod.productor} | CUIT: ${prod.cuit} | Tel: ${prod.telefono}`;
+      document.getElementById('printDateRight').textContent = `Fecha: ${fechaHoy} · ${unidadNombre}`;
+      window.print();
+    }
+
+    function enviarWhatsApp() {
+      const prod = validarDatosProductor();
+      if (!prod) return;
+      const nombreEmpresa = (config.empresa || '').trim() || DEFAULT_CONFIG.empresa;
+
+      let lineas = [
+        `Hola *${nombreEmpresa}*, solicito cotización según la simulación realizada:`,
+        ``,
+        `👤 *Nombre / Razón Social:* ${prod.productor}`,
+        `🪪 *CUIT:* ${prod.cuit}`,
+        `📞 *Teléfono:* ${prod.telefono}`,
+        `✉️ *Email:* ${prod.email}`,
+        ``
+      ];
+
+      if (unidadActiva === 'feedlot' && ultimoCalcFeedlot) {
+        const c = ultimoCalcFeedlot;
+        lineas.push(`🐂 *UNIDAD: RODEO DE VACAS / FEEDLOT*`);
+        lineas.push(`• *Categoría:* ${c.categoriaNombre}`);
+        lineas.push(`• *Etapa:* ${c.etapaNombre} (${c.pesoIni} → ${c.pesoFin} kg, +${fmtDec(c.kgGanarTotal, 0)} kg)`);
+        lineas.push(`• *Cantidad:* ${c.cabezas} cabezas (~${c.dias} días)`);
+        if (c.etapaKey === 'recria' || c.etapaKey === 'completo') {
+          lineas.push(`• *Dieta Recría:* ${c.dietaTexto}`);
+        }
+        lineas.push(`• *Modalidad Concentrado:* ${c.envaseTexto}`);
+        lineas.push(``);
+        lineas.push(`⚖️ *Valor Kilos Ganados:* ${fmtARS(c.valorKgGanadosLote)} (${fmtARS(c.valorKgGanadosCab)}/cab)`);
+        lineas.push(`🏷️ *Valor Kilos Totales a la Venta:* ${fmtARS(c.valorKgTotalesLote)} (${fmtARS(c.valorKgTotalesCab)}/cab)`);
+        lineas.push(``);
+        lineas.push(`📋 *Requerimiento de Alimento del Lote:*`);
+        c.insumosActivos.forEach(item => {
+          lineas.push(`• ${item.nombre}: *${fmtDec(item.ton, 2)} Ton* (${fmtARS(item.inv)})`);
+        });
+        lineas.push(``);
+        lineas.push(`💰 *Inversión Total Alimento:* ${fmtARS(c.costoAlimLote)} (${fmtARS(c.costoAlimCab)}/cab · ${fmtARS(c.costoKgGanado)}/kg gan.)`);
+        lineas.push(`📈 *Ganancia Neta Proyectada:* ${fmtARS(c.gananciaNetaLote)} (${fmtARS(c.gananciaNetaCab)}/cab)`);
+        lineas.push(`🎯 *Punto de Equilibrio Venta:* ${fmtARS(c.puntoEquilibrioVenta)}/kg`);
+      } else if (unidadActiva === 'ponedoras' && ultimoCalcPonedoras) {
+        const p = ultimoCalcPonedoras;
+        lineas.push(`🐔 *UNIDAD: GALLINAS PONEDORAS*`);
+        lineas.push(`• *Cantidad de Aves:* ${p.aves.toLocaleString('es-AR')} gallinas`);
+        lineas.push(`• *Etapa:* ${p.etapaNombre} (${p.dias} días · ${p.posturaPct}% postura)`);
+        lineas.push(`• *Dieta:* ${p.dietaNombre} (${fmtARS(p.costoTn)}/tn)`);
+        lineas.push(`• *Precio Docena:* ${fmtARS(p.precioDocARS)} (U$S ${fmtDec(p.precioDocUSD, 2)})`);
+        lineas.push(``);
+        lineas.push(`🥚 *Producción Mensual:* ${fmtDec(p.docenasMes, 0)} docenas/mes (${fmtARS(p.ingresoMes)}/mes)`);
+        lineas.push(`📦 *Consumo Alimento Etapa:* ${fmtDec(p.consumoTotEtapaTn, 2)} Ton (${fmtDec(p.consumoMesTn, 2)} Ton/mes)`);
+        lineas.push(`💰 *Costo Alimento Mensual:* ${fmtARS(p.gastoMes)} (Etapa: ${fmtARS(p.gastoTotEtapa)})`);
+        lineas.push(`📈 *Ganancia Neta Mensual:* ${fmtARS(p.gananciaMes)} (${fmtARS(p.gananciaSemanal)}/semana · ${fmtUSD(p.gananciaSemanalUSD)}/sem)`);
+        lineas.push(`🏆 *Ganancia Neta Etapa:* ${fmtARS(p.gananciaEtapa)} (Ciclo 493 d: ${fmtARS(p.cicloGananciaNeta)})`);
+        lineas.push(``);
+        lineas.push(`📋 *Requerimiento de Insumos en la Etapa:*`);
+        p.insumosEtapaActivos.forEach(item => {
+          lineas.push(`• ${item.nombre}: *${fmtDec(item.ton, 2)} Ton* (${fmtARS(item.inv)})`);
+        });
+      } else if (unidadActiva === 'tambo' && ultimoCalcTambo) {
+        const t = ultimoCalcTambo;
+        lineas.push(`🥛 *UNIDAD: ${t.sistemaNombre.toUpperCase()}*`);
+        lineas.push(`• *Rodeo:* ${t.vacas.toLocaleString('es-AR')} vacas en ordeñe · Leche ${fmtARS(t.precioLeche)}/L`);
+        lineas.push(`• *Producción Fija del Sistema:* ${fmtDec(t.prodFijaActiva, 1)} L/vaca/día`);
+        lineas.push(`• *Costo Alimentación:* ${fmtARS(t.costoVacaActivo)}/vaca/día (${fmtDec(t.costoLitrosActivo, 2)} L de leche)`);
+        lineas.push(`• *Litros Libres de Alimentación:* ${fmtDec(t.litrosLibresActivo, 2)} L/vaca/día`);
+        lineas.push(`• *Margen Diario del Rodeo:* ${fmtARS(t.margenDiaActivo)}/día`);
+        lineas.push(`• *Margen Mensual del Rodeo (30 d):* ${fmtARS(t.margenMesActivo)}/mes`);
+        lineas.push(`• *Comparativa Autoconsumo vs. Tradicional:* ${t.difLitrosLibres >= 0 ? '+' : ''}${fmtDec(t.difLitrosLibres, 2)} L libres/vaca (${t.difMargenMes >= 0 ? '+' : ''}${fmtARS(t.difMargenMes)}/mes)`);
+        lineas.push(``);
+        lineas.push(`📋 *Requerimiento Mensual de Insumos (${t.sistemaNombre}):*`);
+        t.insumosSeleccionados.forEach(item => {
+          lineas.push(`• ${item.nombre}: *${fmtDec(item.tonMes, 2)} Ton MS/mes* (${fmtARS(item.invMes)})`);
+        });
+      }
+
+      const textoEncoded = encodeURIComponent(lineas.join('\n'));
+      const telefonoLimpio = (config.whatsapp || '').replace(/\D/g, '');
+      const url = telefonoLimpio
+        ? `https://wa.me/${telefonoLimpio}?text=${textoEncoded}`
+        : `https://wa.me/?text=${textoEncoded}`;
+
+      window.open(url, '_blank');
+    }
+
+    // =========================================================================
+    // 9. INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      cargarConfiguracion();
+      setSistemaTambo('autoconsumo');
+      cambiarCategoria();
+      cambiarEtapa();
+      cambiarEtapaPonedoras();
+      seleccionarUnidad('feedlot');
+
+      if (config.autoDolar) {
+        actualizarDolarOficial(false);
+        actualizarHaciendaDeCampoACampo(false);
+      }
+    });
+  </script>
+</body>
+</html>
